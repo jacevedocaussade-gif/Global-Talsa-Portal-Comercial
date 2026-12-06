@@ -1,0 +1,39 @@
+fecha,mercado,stock_total_p,llegadas_p,movido_pct,calidad,sentimiento,nota
+2026-11-11,SH,,58,0.9,,,"Aéreo: 58 pallets. Buen ambiente, llegadas limitadas y rotación rápida; canales reponen antes del feriado; precios estables con tendencia al alza."
+2026-11-11,GZ,,18,1.0,,,Aéreo: 18 pallets. Volumen limitado; 2JD/3JD casi agotados por canales; Sweet Aryana de mala calidad sin compradores; precios siguen subiendo.
+2026-11-14,SH,,126,0.8,,,Aéreo: 126 pallets. Mayormente Santina más Royal Dawn y Rainier; canales toman la mayor parte (3JD); compradores del norte son los principales mayoristas; buenas ventas.
+2026-11-14,GZ,,36,1.0,,,"Aéreo: 36 pallets. Buen ambiente, casi todo vendido al llegar (canales); se espera que bajen precios con más vuelos chárter."
+2026-11-16,SH,,49,0.55,,,"Aéreo: 49 pallets mañana (+231 en el día). Compradores a la espera y precios pedidos ajustados a la baja; en la tarde canales reponen 3J y Rainier, secundarios fruta media-alta, mayormente sin precio fijo."
+2026-11-16,GZ,,49,0.8,,,"Aéreo: 49 pallets. Fruta buena se agota al llegar, la mala cuesta moverla; canales compran desde las 7am; precios sin cambios."
+2026-11-17,SH,,284,0.7,,,"Aéreo: 284 pallets (+213 en el día). Demanda de canales limitada; fruta buena rota rápido, media muy lenta; mayormente consignación; precios bajan fuerte, sobre todo 2JD."
+2026-11-17,GZ,,68,0.9,,,Aéreo: 68 pallets. Buena calidad; canales con muchos pedidos de 3JD toman casi todo; precios estables.
+2026-11-18,SH,,236,0.8,,,"Aéreo: 236 pallets (+251 en el día). Canales y secundarios compran; fruta buena se vende mejor; brecha amplia 2J vs 3J; 3J muy demandado, otros calibres lentos y a consignación."
+2026-11-18,GZ,,113,0.6,,,Aéreo: 113 pallets. Calidad decente salvo Sweet Aryana de ALSU; canales toman 3JD; 2.5kg baja ¥30–40 vs ayer.
+2026-11-19,SH,,277,0.7,,,"Aéreo: 277 pallets. Ventas débiles; calibres grandes rotan más rápido; mucho 2J sin vender, mayormente a consignación."
+2026-11-19,GZ,,135,0.7,,,"Aéreo: 135 pallets. Calidad decente; canales toman 3JD; 2JD 2.5kg baja ~¥20 vs ayer, 3JD estable."
+2026-11-21,SH,,450,0.6,,,"Aéreo: 450 pallets. Llegadas grandes, calidad inconsistente, poca fruta buena; canales reponen poco con estándares altos; brecha amplia entre 2JD y 3JD."
+2026-11-21,GZ,,129,0.9,,,"Aéreo: 129 pallets. Calidad decente; canales toman 3JD, secundarios y e-commerce 2JD; precios se mantienen, 2JD media baja ¥10–20."
+2026-11-22,SH,,250,0.65,,,"Aéreo: 250 pallets. Ventas flojas; canales reponen poco y eligen fruta buena; compradores del norte toman más volumen; precios inestables, mayormente consignación."
+2026-11-22,GZ,,188,0.5,,,Aéreo: 188 pallets. Santina dispareja con mucho pitting; canales compran menos; 2.5kg baja ~¥20; solo fruta buena temprana mantiene precio.
+2026-11-23,SH,,240,0.65,,,Aéreo: 240 pallets (385+ en el día). Santina calidad promedio; canales toman 2J y 3J; fruta común a consignación o transferida; precios siguen bajando.
+2026-11-23,GZ,,130,0.4,,,"Aéreo: 130 pallets. Calidad inconsistente, demanda débil; canales reponen 3JD/4JD en poco volumen; precios más bajos que ayer."
+2026-11-24,SH,,365,0.6,,,"Aéreo: 365 pallets. Mayormente Santina calidad promedio, pocos lotes buenos; buena calidad se vende bien, lotes comunes lentos y a consignación."
+2026-11-24,GZ,,58,0.6,,,Aéreo: 58 pallets. Poco volumen y pocos lotes buenos; JOYVIO (Cristalina) bien recibido; Santina 2.5kg baja ¥20 vs ayer.
+2026-11-25,SH,,278,0.65,,,"Aéreo: 278 pallets. Santina calidad promedio; canales reponen 2J; movimiento lento, mayormente consignación; precios de calidad media inestables y muchos sin fijar."
+2026-11-25,GZ,,140,0.5,,,"Aéreo: 140 pallets. Poca fruta buena (DDC, DOLE GOLD, TUNICHE, LUX rotan rápido); fruta media/mala ¥10–30 más barata que ayer; stock viejo 2.5kg bajo ¥200."
+2026-11-26,SH,,278,0.65,,,"Aéreo: 278 pallets. Santina dominante, calidad mejora; llegadas pesadas, poca fruta premium; 2J rota mejor y escasea; fruta baja con descuento o consignación."
+2026-11-26,GZ,,149,0.6,,,"Aéreo: 149 pallets. Calidad inconsistente; canales reponen 2JD; 3JD lento; MERRY, BLOSSOM y DDC rotan más rápido."
+2026-11-27,SH,,190,0.4,,,Aéreo: 190 pallets. Calidad mejora levemente pero inconsistente; poca fruta premium; 2J buena rota rápido; mucho 3J y 4J en piso. Llegadas nuevas rotan ~70%.
+2026-11-27,GZ,,109,0.5,,,Aéreo: 109 pallets. 2JD demandado y precio rebota; 3JD con demanda débil y mucho inventario.
+2026-11-28,SH,,267,0.5,,,"Aéreo: 267 pallets. Santina calidad inconsistente; Lapins buena; canales toman 2J y algo de 3J; mucho 3J, 4J y Rainier en piso. Llegadas nuevas rotan 70–80%."
+2026-11-28,GZ,,109,0.6,,,"Aéreo: 109 pallets + 13 ARG. 2JD media-alta se agota al llegar; 2JD sube levemente, 3JD baja 10–20; stock viejo con descuento."
+2026-11-30,SH,,223.5,0.7,,,"Aéreo: 223.5 pallets. Llegadas pesadas, calidad inconsistente; Santina con pitting; Lapins buena firmeza; canales compran poco (2J y 3J); mucho stock medio/bajo y Rainier."
+2026-11-30,GZ,,143,0.4,,,"Aéreo: 143 pallets. 2JD escaso y estable; 3JD abundante, baja 10–20; compradores esperan el marítimo (llega en 2 días)."
+2026-12-01,SH,,274,0.6,,,"Aéreo: 274 pallets + 10 ARG. Mucho stock en piso, compradores muy selectivos; fruta buena a precio razonable rota; media/baja y Rainier a consignación."
+2026-12-01,GZ,,43,0.4,,,"Aéreo: 43 pallets + 30 ARG. Compradores esperan la llegada marítima; 2JD rota rápido, calibres grandes lento; stock viejo abundante a precios bajos."
+2026-12-02,SH,,251,0.7,,,Aéreo: 251 pallets + 25 ARG. Mayormente Santina calidad media; Argentina mejor calidad y rota bien; resto a consignación. Mañana abren ~60 contenedores marítimos.
+2026-12-02,GZ,,163,0.3,,,Marítimo: 71 contenedores. Calidad promedio con pitting y pudrición; demanda débil; ALMAHUE negro top a 420/470. Aéreo: 163 pallets. Fruta buena se vende y mantiene precio; fruta mala sin movimiento o a consignación.
+2026-12-03,SH,,117,0.65,,,Marítimo: 32 contenedores. Calidad promedio; solo lotes buenos rotaron; mayoría a consignación. Aéreo: 117 pallets + 30 ARG. Ánimo flojo por apertura marítima; Argentina buena calidad casi agotada; resto a consignación.
+2026-12-03,GZ,,,0.4,,,"Marítimo: 42 contenedores. Calidad de llegada mala, poca fruta buena; demanda débil; precios dispersos; mucho stock viejo liquidado barato."
+2026-12-04,SH,,91.5,0.65,,,"Marítimo: 19 contenedores. Calidad muy variable; SFG y ALM rotan más rápido por buena calidad; stock regular lento, parte a consignación. Aéreo: 91.5 pallets + 8 ARG. Mayormente Santina; presión de la fruta marítima; buena calidad se vende, mala a consignación."
+2026-12-04,GZ,,,0.35,,,"Marítimo: 4 contenedores. Buena calidad, canales y e-commerce compran rápido; stock viejo se liquida a cualquier precio."

@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercado China 2026</title>
+<style>
+:root{
+  --font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-anthropic-serif:Georgia,"Times New Roman",serif;
+  --cds-gap-xs:.25rem;--cds-gap-sm:.5rem;--cds-gap-md:1rem;--cds-gap-lg:1.5rem;
+  --cds-pad-xs:.3rem;--cds-pad-sm:.55rem;--cds-pad-lg:1.25rem;
+  --cds-font-size-title:1.7rem;--cds-font-size-heading:1.05rem;--cds-font-size-body:.95rem;--cds-font-size-caption:.8rem;
+  --cds-font-weight-medium:600;--cds-radius:8px;--cds-dur-slow:.3s;
+  --color-bg:#f7f6f3;--color-panel:#ffffff;--color-fg:#1f1d1a;--color-fg-muted:#6b665e;--color-border-line:#e5e1d8;
+  --color-bad:#d62d3a;--color-ok:#2e7d4f;
+  --cds-surface-popover:#ffffff;--cds-border:#ddd8cc;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.14);--cds-text-secondary:#4a463f;
+  --cds-chart-reference:#8a8478;--cds-chart-muted:#c8c2b6;--cds-chart-grid:#eeebe4;--cds-chart-axis:#cfcabe;
+}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
+body{padding:20px}
+.dash-select{font:inherit;font-size:var(--cds-font-size-body);padding:.3rem .5rem;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel);color:var(--color-fg)}
+.dash-skeleton{background:linear-gradient(90deg,#f0eee9 25%,#e8e5df 50%,#f0eee9 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--cds-radius)}
+@keyframes sk{to{background-position:-200% 0}}
+@media print{
+  body{padding:0;background:#fff}
+  .cz-tw{max-height:none!important;overflow:visible!important}
+  .cz-card{break-inside:avoid}
+  .cz-dd,.cz-ctrl select{print-color-adjust:exact}
+}
+</style>
+<script src="d3.min.js"></script>
+<script src="dash-shim.js"></script>
+</head>
+<body>
+<style>
+.cz{font-family:var(--font-anthropic-sans);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.cz-head{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:flex-end;justify-content:space-between}
+.cz-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.cz-sub{margin:var(--cds-gap-xs) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.cz-take{margin:0;font-size:var(--cds-font-size-body);line-height:1.5;max-width:60rem}
+.cz-take b{font-variant-numeric:tabular-nums}
+.cz .cz-up{color:var(--color-bad)}
+.cz .cz-dn{color:var(--color-ok)}
+.cz-ctrl{display:flex;gap:var(--cds-gap-sm);align-items:center;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--cds-gap-md)}
+.cz-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.cz-card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.cz-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 var(--cds-gap-md)}
+.cz-cardhead{display:flex;justify-content:space-between;gap:var(--cds-gap-sm);align-items:flex-start;flex-wrap:wrap}
+.cz-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--cds-gap-md);min-height:9rem}
+.cz-mk{display:flex;gap:var(--cds-gap-lg);flex-wrap:wrap;margin:var(--cds-gap-sm) 0}
+.cz-mk .v{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;display:block}
+.cz-mk .l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cz-pill{display:inline-block;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);border-radius:999px;padding:0 var(--cds-pad-sm);margin-right:var(--cds-gap-xs);color:var(--color-fg-muted)}
+.cz-chart{position:relative;min-height:300px}
+.cz-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.cz-tip .h{color:var(--cds-text-secondary)}
+.cz-tip .det{color:var(--color-fg-muted);padding-left:1rem;white-space:nowrap}
+.cz-tip .det.low{color:var(--color-fg);font-weight:600}
+.cz-tip .grp{margin-top:var(--cds-gap-xs)}
+.cz-tip .sw{display:inline-block;width:.6rem;height:.6rem;border-radius:2px;margin-right:.35rem}
+.cz-legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.cz-legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.35rem;vertical-align:-1px}
+.cz-legend i.ref{background:transparent;border:1.5px dashed var(--cds-chart-reference)}
+.cz-legend i.mut{background:var(--cds-chart-muted)}
+.cz-fail{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:inherit;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.cz-fail:before{content:"";width:.375rem;height:.375rem;border-radius:50%;background:var(--color-bad)}
+.cz-tw{max-height:30rem;overflow:auto}
+.cz table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.cz th{position:sticky;top:0;background:var(--color-panel);text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted)}
+.cz td,.cz th{padding:var(--cds-pad-xs) var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.cz td.n,.cz th.n{text-align:right}
+.cz tr.own td{background:color-mix(in srgb,var(--color-panel) 85%,var(--color-fg) 6%)}
+.cz tr.own td:nth-child(4){font-weight:600}
+.cz-gloss{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.6;margin:0;padding-left:1.1rem}
+.cz-filt{display:flex;gap:var(--cds-gap-sm);align-items:center;flex-wrap:wrap}
+.cz-flabel{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cz-chips{display:flex;gap:var(--cds-gap-xs);flex-wrap:wrap;min-height:1.75rem}
+.cz-chip{font:inherit;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);border-radius:999px;padding:.15rem .7rem;cursor:pointer}
+.cz-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.cz-chip.all{color:var(--color-fg-muted)}
+.cz-tabs{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;border-bottom:1px solid var(--color-border-line);margin-bottom:var(--cds-gap-md)}
+.cz-tab{font:inherit;font-size:var(--cds-font-size-body);background:none;border:0;border-bottom:2px solid transparent;padding:var(--cds-pad-xs) 0;color:var(--color-fg-muted);cursor:pointer;margin-bottom:-1px}
+.cz-tab[aria-selected=true]{color:var(--color-fg);border-bottom-color:var(--color-fg)}
+.cz-fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-md)}
+.cz-fbox{position:relative;display:flex;flex-direction:column;gap:2px;background:color-mix(in srgb,var(--color-panel) 92%,var(--color-fg) 4%);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-sm);min-width:0}
+.cz-fl{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cz-fbox select{font:inherit;font-size:var(--cds-font-size-body);background:transparent;border:0;color:var(--color-fg);padding:0;width:100%;cursor:pointer}
+.cz-dd summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.cz-dd summary::-webkit-details-marker{display:none}
+.cz-fv{font-size:var(--cds-font-size-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cz-ddmenu{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);padding:var(--cds-pad-xs);max-height:18rem;overflow:auto}
+.cz-ddmenu label{display:flex;gap:.5rem;align-items:center;padding:3px var(--cds-pad-xs);font-size:var(--cds-font-size-body);cursor:pointer;border-radius:var(--cds-radius)}
+.cz-ddmenu label:hover{background:var(--color-panel)}
+.cz-ddmenu .cz-ddall{border-bottom:1px solid var(--color-border-line);margin-bottom:2px}
+.cz-evf{display:flex;flex-direction:column;gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-md)}
+.cz-evsel{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap}
+.cz-evsel label{display:flex;flex-direction:column;gap:2px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.cz-evleg{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;justify-content:center;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm);min-height:1.2rem}
+.cz-evleg i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.35rem}
+@media (max-width:700px){.cz .hs{display:none}}
+</style>
+
+<div class="cz">
+  <div class="cz-head">
+    <div>
+      <h1 class="cz-title">Mercado China 2026</h1>
+      <p class="cz-sub">Reportes diarios Shanghai (SH), Guangzhou (GZ) y Gaobeidian (GBD). Precios en ¥ (RMB) por caja; comparación en ¥/kg.</p>
+    </div>
+    <label class="cz-ctrl">Reporte
+      <select class="dash-select" id="cz-fecha" data-draw="fecha" data-source="lotes" aria-label="Fecha del reporte"></select>
+    </label>
+  </div>
+
+  <section class="cz-card" id="evolucion">
+    <div class="cz-cardhead">
+      <div>
+        <h2>Evolución de mercado</h2>
+        <p class="cz-note">Precio promedio por día en ¥ por caja de 5 kg equivalente (¥/kg × 5). Compara variedades, cajas, calibres, mercados o color.</p>
+      </div>
+      <span class="cz-note" data-draw="ev_n" data-source="evolucion">—</span>
+    </div>
+    <div class="cz-tabs" role="tablist" aria-label="Comparar por">
+      <button type="button" class="cz-tab" role="tab" data-dim="calibre">Por calibre</button>
+      <button type="button" class="cz-tab" role="tab" data-dim="variedad">Por variedad</button>
+      <button type="button" class="cz-tab" role="tab" data-dim="formato">Por caja</button>
+      <button type="button" class="cz-tab" role="tab" data-dim="mercado">Por mercado</button>
+      <button type="button" class="cz-tab" role="tab" data-dim="color">Por color</button>
+      <button type="button" class="cz-tab" role="tab" data-dim="flete">Por flete</button>
+    </div>
+    <div class="cz-fgrid">
+      <details class="cz-dd cz-fbox">
+        <summary><span class="cz-fl">Variedad</span><span class="cz-fv" data-draw="ev_var_txt" data-source="evolucion">—</span></summary>
+        <div class="cz-ddmenu" data-draw="ev_var" data-source="evolucion"></div>
+      </details>
+      <label class="cz-fbox"><span class="cz-fl">Calibre</span><select data-draw="ev_cal" data-source="evolucion" aria-label="Calibre"></select></label>
+      <details class="cz-dd cz-fbox">
+        <summary><span class="cz-fl">Caja</span><span class="cz-fv" data-draw="ev_fmt_txt" data-source="evolucion">—</span></summary>
+        <div class="cz-ddmenu" data-draw="ev_fmt" data-source="evolucion"></div>
+      </details>
+      <label class="cz-fbox"><span class="cz-fl">Mercado</span><select data-draw="ev_mkt" data-source="evolucion" aria-label="Mercado"></select></label>
+      <label class="cz-fbox"><span class="cz-fl">Color</span><select data-draw="ev_col" data-source="evolucion" aria-label="Color"></select></label>
+      <label class="cz-fbox"><span class="cz-fl">Flete</span><select data-draw="ev_fle" data-source="evolucion" aria-label="Flete"></select></label>
+    </div>
+    <div class="cz-chart" data-draw="ev_chart" data-source="evolucion"></div>
+    <div class="cz-evleg" data-draw="ev_leg" data-source="evolucion"></div>
+  </section>
+
+  <div class="cz-filt" id="filtro-variedad">
+    <span class="cz-flabel">Variedad (puedes marcar varias):</span>
+    <div class="cz-chips" data-draw="vars" data-source="precios"></div>
+  </div>
+
+  <p class="cz-take" id="resumen">Santina 3JD el <b data-draw="tk_fecha">—</b>: resto del mercado <b data-draw="tk_resto" data-source="tendencia" data-field="resto_kg">—</b> ¥/kg, GLOBAL AG <b data-draw="tk_global" data-source="tendencia" data-field="global_kg">—</b> ¥/kg (<b data-draw="tk_brecha" data-source="tendencia" data-field="brecha_pct">—</b> vs resto). Stock propio en <b data-draw="tk_mkt" data-source="propios" data-field="mercado">—</b>: <b data-draw="tk_pallets" data-source="propios" data-field="pallets_propios">—</b> pallets, <b data-draw="tk_share" data-source="propios" data-field="participacion">—</b> de lo listado, movido <b data-draw="tk_gmov" data-source="propios" data-field="movido_pct">—</b> vs <b data-draw="tk_mmov" data-source="mercado" data-field="movido_pct">—</b> del mercado.</p>
+
+  <div class="cz-tiles" id="mercados" data-draw="tiles" data-source="mercado"></div>
+
+  <div class="cz-grid">
+    <section class="cz-card" id="tendencia">
+      <div class="cz-cardhead">
+        <div>
+          <h2>GLOBAL AG vs mercado</h2>
+          <p class="cz-note">¥/kg por venta (punto medio si es un rango), todos los mercados. Elige variedad (o todas), calibre y caja. Las líneas son la mediana (valor del medio), o el promedio si eliges “¥/kg promedio”. El tooltip muestra la mejor y la peor venta del resto y las ventas de GLOBAL AG y COLCHAGUA.</p>
+        </div>
+        <div class="cz-ctrl">
+          <select class="dash-select" data-draw="tvar" data-source="tendencia" aria-label="Variedad"></select>
+          <select class="dash-select" data-draw="tcal" data-source="tendencia" aria-label="Calibre"></select>
+          <select class="dash-select" data-draw="tfmt" data-source="tendencia" aria-label="Caja"></select>
+        </div>
+      </div>
+      <div class="cz-legend"><span><i class="sw-own"></i>GLOBAL AG</span><span><i class="sw-rest"></i>Resto de lotes</span><span><i class="ref"></i>Precio pedido mercado</span></div>
+      <div class="cz-chart" data-draw="trend" data-source="tendencia"></div>
+    </section>
+    <section class="cz-card" id="movimiento">
+      <h2>% movido del día</h2>
+      <p class="cz-note">Según cada reporte; sin dato cuando el reporte no lo indica.</p>
+      <div class="cz-legend"><span><i class="sw-sh"></i>SH</span><span><i class="sw-gz"></i>GZ</span><span><i class="sw-gbd"></i>GBD</span></div>
+      <div class="cz-chart" data-draw="mov" data-source="mercado"></div>
+    </section>
+  </div>
+
+  <section class="cz-card" id="exportadoras">
+    <div class="cz-cardhead">
+      <div>
+        <h2>GLOBAL AG vs otras exportadoras</h2>
+        <p class="cz-note">Todas las ventas con precio desde el 30/10. Para que sea justo entre variedades y calibres, cada venta se compara con la mediana del mercado del mismo día, variedad, calibre y flete (sólo grupos con 3 o más ventas). La barra es el promedio de esas diferencias por exportadora; también puedes ver el ¥/kg promedio. Exportadoras con 3 o más ventas; GLOBAL AG y COLCHAGUA siempre aparecen.</p>
+      </div>
+      <span class="cz-note" data-draw="ex_n" data-source="marcas">—</span>
+    </div>
+    <div class="cz-fgrid">
+      <label class="cz-fbox"><span class="cz-fl">Variedad</span><select data-draw="ex_var" data-source="marcas" aria-label="Variedad"></select></label>
+      <label class="cz-fbox"><span class="cz-fl">Calibre</span><select data-draw="ex_cal" data-source="marcas" aria-label="Calibre"></select></label>
+      <label class="cz-fbox"><span class="cz-fl">Flete</span><select data-draw="ex_fle" data-source="marcas" aria-label="Flete"></select></label>
+      <label class="cz-fbox"><span class="cz-fl">Mercado</span><select data-draw="ex_mkt" data-source="marcas" aria-label="Mercado"></select></label>
+      <label class="cz-fbox"><span class="cz-fl">Medida</span><select data-draw="ex_med" data-source="marcas" aria-label="Medida"></select></label>
+    </div>
+    <p class="cz-take" data-draw="ex_take" data-source="marcas">—</p>
+    <div class="cz-chart" id="ex-chart" data-draw="ex_chart" data-source="marcas"></div>
+  </section>
+
+  <section class="cz-card" id="precios">
+    <h2>Precios por lote y calibre del reporte</h2>
+    <p class="cz-note">Según el filtro de variedad. ¥/kg; la barra muestra el rango pedido. Precios muy por sobre el resto (p. ej. Royal Rainier) se cortan en el borde con su valor y →. Pasa el cursor para ver ¥/caja.</p>
+    <div class="cz-legend"><span><i class="sw-own"></i>GLOBAL AG / COLCHAGUA</span><span><i class="mut"></i>Otros lotes</span><span><i class="ref"></i>Precio pedido mercado</span></div>
+    <div class="cz-chart" data-draw="rango" data-source="precios"></div>
+  </section>
+
+  <section class="cz-card" id="calibres">
+    <h2>Precios por calibre del día</h2>
+    <p class="cz-note">Reporte seleccionado, por mercado, variedad y calibre. ¥/kg = precio caja ÷ kg de la caja. Pedido = precio pedido de referencia del mercado.</p>
+    <div class="cz-tw">
+      <table data-source="calibres" data-row-key="k">
+        <thead><tr>
+          <th data-field="mercado">Mercado</th>
+          <th data-field="variedad">Variedad</th>
+          <th data-field="calibre">Calibre</th>
+          <th data-field="kg_min" class="n">¥/kg mín</th>
+          <th data-field="kg_max" class="n">¥/kg máx</th>
+          <th data-field="kg_med" class="n">¥/kg mediana</th>
+          <th data-field="pedido_kg" class="n hs">Pedido ¥/kg</th>
+          <th data-field="lotes" class="n hs">Lotes</th>
+          <th data-field="cajas">Precios ¥/caja</th>
+          <th data-field="marcas" class="hs">Marcas</th>
+        </tr></thead>
+        <tbody data-draw="caltab"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cz-card" id="lotes">
+    <h2>Lotes del reporte</h2>
+    <p class="cz-note">Según el filtro de variedad. Pallets (p) según el reporte; vacío cuando no se indica.</p>
+    <div class="cz-tw">
+      <table data-source="lotes" data-row-key="lote_id">
+        <thead><tr>
+          <th data-field="mercado">Mercado</th>
+          <th data-field="llegada" class="hs">Llegada</th>
+          <th data-field="importador">Importador</th>
+          <th data-field="marca">Marca</th>
+          <th data-field="variedad">Variedad</th>
+          <th data-field="caja_kg" class="hs">Caja</th>
+          <th data-field="pallets_total" class="n">Pallets</th>
+          <th data-field="pallets_movidos" class="n">Movidos</th>
+          <th data-field="pallets_restantes" class="n hs">Quedan</th>
+          <th data-field="precios">Precios ¥/caja</th>
+          <th data-field="estado" class="hs">Estado</th>
+        </tr></thead>
+        <tbody data-draw="tabla"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cz-card" id="semanal">
+    <h2>Informe semanal Riverking: volumen aéreo y precio por temporada</h2>
+    <p class="cz-note">Pallets aéreos Chile→China por semana de llegada (ETA) y precio promedio semanal de Santina 2JD 2.5kg en ¥ por caja, leídos del gráfico del informe W48 (que corrige W46 a 1.911 y W47 a 4.276 pallets). Temporada actual en rojo.</p>
+    <div class="cz-grid">
+      <div><h2 style="font-size:var(--cds-font-size-body)">Pallets aéreos por semana</h2><div class="cz-chart" id="sem-vol" data-draw="sem_vol" data-source="semanal_volumen"></div></div>
+      <div><h2 style="font-size:var(--cds-font-size-body)">Precio promedio Santina 2JD 2.5kg (¥/caja)</h2><div class="cz-chart" id="sem-precio" data-draw="sem_precio" data-source="semanal_volumen"></div></div>
+    </div>
+    <div class="cz-evleg" data-draw="sem_leg" data-source="semanal_volumen"></div>
+    <h2 style="font-size:var(--cds-font-size-body);margin-top:var(--cds-gap-md)">Resumen por semana</h2>
+    <div class="cz-tw">
+      <table data-source="semanal_resumen" data-row-key="semana">
+        <thead><tr>
+          <th data-field="semana">Semana</th>
+          <th data-field="pallets_aereos" class="n">Pallets aéreos</th>
+          <th data-field="var_vs_temp_anterior" class="n">vs temp. anterior</th>
+          <th data-field="participacion_chile" class="n hs">% export. Chile</th>
+          <th data-field="sh" class="n">SH</th>
+          <th data-field="gz" class="n">GZ</th>
+          <th data-field="mix_variedades" class="hs">Mix variedades</th>
+          <th data-field="comentario">Comentario</th>
+        </tr></thead>
+        <tbody data-draw="sem_res"></tbody>
+      </table>
+    </div>
+    <h2 style="font-size:var(--cds-font-size-body);margin-top:var(--cds-gap-md)">Precios de referencia de fin de semana</h2>
+    <div class="cz-tw">
+      <table data-source="semanal_ref" data-row-key="k">
+        <thead><tr>
+          <th data-field="semana">Semana</th>
+          <th data-field="variedad">Variedad</th>
+          <th data-field="formato">Caja</th>
+          <th data-field="calibre">Calibre</th>
+          <th data-field="precio_min" class="n">¥/caja mín</th>
+          <th data-field="precio_max" class="n">¥/caja máx</th>
+          <th data-field="kg_min" class="n hs">¥/kg mín</th>
+          <th data-field="kg_max" class="n hs">¥/kg máx</th>
+        </tr></thead>
+        <tbody data-draw="sem_ref"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script>
+  window.CZ_LATE = window.CZ_LATE || [];
+  window.CZ_LATE.push(function () {
+    const CZ = window.CZ;
+    const TEMPS = ['2023-24', '2024-25', '2025-26', '2026-27'];
+    const tcol = (t) => t === '2026-27' ? 'var(--color-bad)' : dash.colors[TEMPS.indexOf(t) % dash.colors.length];
+    const ax = (g) => { g.attr('font-size', null).attr('font-family', null); g.selectAll('text').style('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)'); g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'); };
+    const weeks = (rs) => [...new Map(rs.map((r) => [r.semana, +r.orden])).entries()].sort((a, b) => a[1] - b[1]).map((e) => e[0]);
+    const frame = (el, rs, field, H, fmtY) => {
+      const W = Math.max(280, el.clientWidth), ml = 46, mb = 24;
+      const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+      const vals = rs.map((r) => CZ.n(r[field])).filter((v) => v != null);
+      const y = d3.scaleLinear([0, d3.max(vals) * 1.08], [H - mb, 8]).nice();
+      svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', ml).attr('x2', W - 6).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+      svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(fmtY).tickSize(0).tickPadding(6)).call(ax).call((g) => g.select('.domain').remove());
+      return {svg, W, H, ml, mb, y};
+    };
+    const hover = (el, svg, x, f, rs, field, unit, ml, W, H, mb) => {
+      const tip = CZ.tip(el);
+      const rule = svg.append('line').attr('y1', 8).attr('y2', H - mb).style('stroke', 'var(--cds-chart-reference)').style('opacity', 0);
+      svg.append('rect').attr('x', ml).attr('y', 0).attr('width', W - ml).attr('height', H - mb).attr('fill', 'transparent')
+        .on('pointermove', (ev) => {
+          const [px] = d3.pointer(ev); const wk = f.reduce((a, b) => Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a);
+          const cx = x(wk) + (x.bandwidth ? x.bandwidth() / 2 : 0);
+          rule.attr('x1', cx).attr('x2', cx).style('opacity', 1);
+          const ls = TEMPS.map((t) => { const r = rs.find((q) => q.temporada === t && q.semana === wk); const v = r ? CZ.n(r[field]) : null; return v == null ? null : [tcol(t), `${t}: ${d3.format(',')(v)} ${unit}`]; }).filter(Boolean);
+          CZ.tipLines(tip, wk, ls.length ? ls : [[null, 'Sin dato']]); CZ.place(el, tip, ev);
+        })
+        .on('pointerleave', () => { tip.hidden = true; rule.style('opacity', 0); });
+    };
+
+    dash.draw('sem_vol', (el) => {
+      if (!CZ.box(el, ['semanal_volumen'])) return;
+      const rs = dash.data('semanal_volumen').data.filter((r) => CZ.n(r.pallets_aereos) != null);
+      const f = weeks(dash.data('semanal_volumen').data);
+      const {svg, W, H, ml, mb, y} = frame(el, rs, 'pallets_aereos', 300, d3.format(',~s'));
+      const x = d3.scaleBand(f, [ml, W - 6]).padding(0.2);
+      const x1 = d3.scaleBand(TEMPS, [0, x.bandwidth()]).padding(0.08);
+      svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6)).call(ax);
+      svg.append('g').selectAll('rect').data(rs).join('rect').attr('x', (r) => x(r.semana) + x1(r.temporada)).attr('width', x1.bandwidth())
+        .attr('y', (r) => y(+r.pallets_aereos)).attr('height', (r) => y(0) - y(+r.pallets_aereos)).attr('rx', 2).style('fill', (r) => tcol(r.temporada));
+      hover(el, svg, x, f, rs, 'pallets_aereos', 'pallets', ml, W, H, mb);
+    });
+
+    dash.draw('sem_precio', (el) => {
+      if (!CZ.box(el, ['semanal_volumen'])) return;
+      const all = dash.data('semanal_volumen').data;
+      const rs = all.filter((r) => CZ.n(r.precio_2jd_25kg) != null);
+      const f = weeks(all);
+      const {svg, W, H, ml, mb, y} = frame(el, rs, 'precio_2jd_25kg', 300, (v) => '¥' + v);
+      const x = d3.scalePoint(f, [ml + 8, W - 10]).padding(0.2);
+      svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6)).call(ax);
+      TEMPS.forEach((t) => {
+        const pts = rs.filter((r) => r.temporada === t).sort((a, b) => a.orden - b.orden);
+        svg.append('path').datum(pts).attr('fill', 'none').style('stroke', tcol(t)).attr('stroke-width', t === '2026-27' ? 2.5 : 1.5).attr('d', d3.line().x((r) => x(r.semana)).y((r) => y(+r.precio_2jd_25kg)));
+        svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (r) => x(r.semana)).attr('cy', (r) => y(+r.precio_2jd_25kg)).attr('r', 3).style('fill', tcol(t));
+      });
+      hover(el, svg, x, f, rs, 'precio_2jd_25kg', '¥/caja', ml, W, H, mb);
+    });
+
+    dash.draw('sem_leg', (el) => {
+      el.replaceChildren(); if (CZ.status(['semanal_volumen']) !== 'ok') return;
+      TEMPS.forEach((t) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = tcol(t); s.append(i, document.createTextNode('Temporada ' + t)); el.append(s); });
+    });
+
+    const tbl = (name, src, cols, numc, hide, fmt) => dash.draw(name, (tb) => {
+      tb.replaceChildren(); if (CZ.status([src]) !== 'ok') return;
+      dash.data(src).data.forEach((r) => {
+        const tr = document.createElement('tr'); if (r.k) tr.dataset.key = r.k;
+        cols.forEach((c) => { const td = document.createElement('td'); td.textContent = fmt(c, r[c]); if (numc.has(c)) td.classList.add('n'); if (hide.has(c)) td.classList.add('hs'); tr.append(td); });
+        tb.append(tr);
+      });
+    });
+    const pctc = new Set(['var_vs_temp_anterior', 'participacion_chile', 'sh', 'gz']);
+    tbl('sem_res', 'semanal_resumen', ['semana', 'pallets_aereos', 'var_vs_temp_anterior', 'participacion_chile', 'sh', 'gz', 'mix_variedades', 'comentario'],
+      new Set(['pallets_aereos', 'var_vs_temp_anterior', 'participacion_chile', 'sh', 'gz']), new Set(['participacion_chile', 'mix_variedades']),
+      (c, v) => v == null || v === '' ? '' : pctc.has(c) ? d3.format(c === 'var_vs_temp_anterior' ? '+.1%' : '.1%')(+v) : c === 'pallets_aereos' ? d3.format(',')(+v) : v);
+    tbl('sem_ref', 'semanal_ref', ['semana', 'variedad', 'formato', 'calibre', 'precio_min', 'precio_max', 'kg_min', 'kg_max'],
+      new Set(['precio_min', 'precio_max', 'kg_min', 'kg_max']), new Set(['kg_min', 'kg_max']), (c, v) => v == null ? '' : c === 'formato' ? v.replace('x', '×') : v);
+  });
+  </script>
+
+  <section class="cz-card" id="glosario">
+    <h2>Cómo leer los reportes</h2>
+    <ul class="cz-gloss">
+      <li>Precios en ¥ (RMB) por caja. 2x2.5kg = dos cajas internas de 2.5 kg (5 kg en total), distinta de la caja única de 5kg. Se comparan en ¥/kg.</li>
+      <li>Calibres de menor a mayor: J, JD, 2J, 2JD, 3J, 3JD, 4J, 4JD. La "D" es la mitad superior de cada J. Referencia: 3J ≈ 9R, 4J ≈ 8.5R.</li>
+      <li>P = pallet. Nuevo/Antiguo (新/旧) = llegado hoy vs stock previo. 代卖 / consign = venta en consignación, sin precio fijo. 开 / asking price = precio pedido, no transado (el 30/10 el reporte dice que el real era ~100 ¥ menos).</li>
+      <li>"GLOBAL TALSA" (SH, 3/11) se registra como GLOBAL AG. XLD/XL se agrupan como XL; JDD y JL como JD.</li>
+      <li>Desde el 11/11 se cargan sólo los lotes con precio, sin importador ni pallets. Los pedidos de referencia indican la calidad (buena, media). No hay reportes del 12, 13, 15, 20 y 29/11.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+window.CZ = window.CZ || {fecha: null};
+const CZ = window.CZ;
+if (!(CZ.vars instanceof Set)) CZ.vars = new Set();
+if (!CZ.tvar) CZ.tvar = 'Santina';
+if (!CZ.tcal) CZ.tcal = '3JD';
+if (!CZ.tfmt) CZ.tfmt = 'Todas';
+if (!CZ.ev) CZ.ev = {dim: 'variedad', vars: new Set(['Santina', 'Black Rock', 'Sweet Aryana']), calibre: 'Todos', mercado: 'Todos', color: 'Todos'};
+if (!(CZ.ev.fmts instanceof Set)) CZ.ev.fmts = new Set();
+if (!CZ.ev.flete) CZ.ev.flete = 'Todos';
+CZ.OWN = ['GLOBAL AG', 'COLCHAGUA'];
+CZ.isOwn = (m) => CZ.OWN.some((o) => String(m || '').toUpperCase().includes(o));
+CZ.varOk = (v) => !CZ.vars.size || String(v || '').split(' / ').some((x) => CZ.vars.has(x)) || CZ.vars.has(v);
+CZ.ORD = ['XL', 'J', 'JD', '2J', '2JD', '3J', '3JD', '4J', '4JD', '5J', '5JD'];
+CZ.names = ['ev_var','ev_var_txt','ev_cal','ev_fmt','ev_fmt_txt','ev_mkt','ev_col','ev_fle','ev_n','ev_chart','ev_leg','vars','tvar','tcal','tfmt','caltab','fecha','tk_fecha','tk_resto','tk_global','tk_brecha','tk_mkt','tk_pallets','tk_share','tk_gmov','tk_mmov','tiles','trend','mov','rango','tabla'];
+CZ.redraw = () => CZ.names.forEach((n) => dash.draw(n));
+CZ.fechas = () => { const d = dash.data('lotes'); return d.status === 'ok' ? [...new Set(d.data.map((r) => r.fecha))].sort() : []; };
+CZ.sel = () => { const f = CZ.fechas(); if (!f.length) return null; if (!CZ.fecha || !f.includes(CZ.fecha)) CZ.fecha = f[f.length - 1]; return CZ.fecha; };
+CZ.n = (v) => (v === '' || v == null || isNaN(+v)) ? null : +v;
+CZ.fd = (s) => { const [y, m, d] = s.split('-'); return `${+d}/${+m}`; };
+CZ.pct = d3.format('.0%');
+CZ.num = d3.format(',.1~f');
+CZ.status = (ids) => { const st = ids.map((i) => dash.data(i).status); if (st.every((s) => s === 'ok')) return 'ok'; if (st.some((s) => s === 'error' || s === 'connect' || s === 'declined')) return 'error'; return 'loading'; };
+CZ.box = (el, ids) => {
+  const s = CZ.status(ids);
+  el.replaceChildren();
+  el.classList.toggle('dash-skeleton', s === 'loading');
+  if (s === 'error') { const d = document.createElement('div'); d.className = 'cz-fail'; d.textContent = 'No se pudieron cargar los datos'; el.append(d); }
+  return s === 'ok';
+};
+CZ.tip = (el) => { const t = document.createElement('div'); t.className = 'cz-tip'; t.hidden = true; el.append(t); return t; };
+CZ.place = (el, tip, ev) => {
+  const r = el.getBoundingClientRect(); let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+  tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight;
+  if (x + w > el.clientWidth) x = Math.max(0, ev.clientX - r.left - w - 12);
+  if (y + h > el.clientHeight) y = Math.max(0, ev.clientY - r.top - h - 12);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+};
+CZ.tipLines = (tip, head, lines) => {
+  tip.replaceChildren();
+  const h = document.createElement('div'); h.className = 'h'; h.textContent = head; tip.append(h);
+  lines.forEach(([c, t]) => { const d = document.createElement('div'); if (c) { const s = document.createElement('span'); s.className = 'sw'; s.style.background = c; d.append(s); } d.append(document.createTextNode(t)); tip.append(d); });
+};
+
+dash.calc('precios', {
+  title: 'Precios por calibre China (30/10 en adelante)',
+  inputs: ['precios_h', 'precios_n'],
+  fn: (hasta_10nov, desde_11nov) => hasta_10nov.map((r) => ({...r, flete: r.flete || 'Aéreo'})).concat(desde_11nov)
+});
+
+dash.calc('lotes', {
+  title: 'Lotes reportados (30/10 en adelante)',
+  inputs: ['lotes_h', 'lotes_n'],
+  fn: (hasta_10nov, desde_11nov) => hasta_10nov.concat(desde_11nov)
+});
+
+dash.calc('mercado', {
+  title: 'Resumen diario por mercado (30/10 en adelante)',
+  inputs: ['mercado_h', 'mercado_n'],
+  fn: (hasta_10nov, desde_11nov) => hasta_10nov.concat(desde_11nov)
+});
+
+dash.calc('tendencia', {
+  title: 'GLOBAL AG vs resto ¥/kg',
+  inputs: ['precios', 'lotes'],
+  fn: (precios, lotes) => {
+    const own = (m) => ['GLOBAL AG', 'COLCHAGUA'].some((o) => String(m).toUpperCase().includes(o));
+    const mid = (r) => (Number(r.yuan_kg_min) + Number(r.yuan_kg_max)) / 2;
+    const imp = new Map(lotes.map((l) => [l.lote_id, l.importador]));
+    const pc = (r) => r.precio_min === r.precio_max ? r.precio_min : r.precio_min + '-' + r.precio_max;
+    const srt = (a) => a.slice().sort((x, y) => mid(x) - mid(y));
+    const out = [];
+    const ok = precios.filter((r) => r.yuan_kg_min !== '');
+    const groups = [...d3.group(ok, (r) => [r.fecha, r.variedad, r.calibre].join('|')), ...d3.group(ok, (r) => [r.fecha, 'Todas', r.calibre].join('|'))];
+    for (const [k, rs] of groups) {
+      const [fecha, variedad, calibre] = k.split('|');
+      const desc = (r) => `${r.marca}${variedad === 'Todas' ? ' ' + r.variedad : ''} · ${imp.get(r.lote_id) || ''} · ${r.mercado} · ${r.formato} ${pc(r)} ¥ → ${Math.round(mid(r))} ¥/kg`;
+      for (const formato of ['Todas', 'Promedio', ...new Set(rs.map((r) => r.formato))]) {
+        const s = formato === 'Todas' || formato === 'Promedio' ? rs : rs.filter((r) => r.formato === formato);
+        const agg = (a) => a.length ? (formato === 'Promedio' ? d3.mean(a, mid) : d3.median(a, mid)) : null;
+        const G = srt(s.filter((r) => r.tipo === 'Lote' && own(r.marca)));
+        const O = srt(s.filter((r) => r.tipo === 'Lote' && !own(r.marca)));
+        const P = s.filter((r) => r.tipo !== 'Lote');
+        const g = agg(G), o = agg(O);
+        out.push({fecha, variedad, calibre, formato, global_kg: g, resto_kg: o, pedido_kg: agg(P),
+          brecha_pct: g != null && o != null ? g / o - 1 : null,
+          resto_min_kg: O.length ? Math.round(mid(O[0])) : null,
+          ga_det: G.filter((r) => String(r.marca).toUpperCase().includes('GLOBAL AG')).map(desc).join('\n'),
+          col_det: G.filter((r) => String(r.marca).toUpperCase().includes('COLCHAGUA')).map(desc).join('\n'),
+          resto_mejor: O.length ? desc(O[O.length - 1]) : '', resto_peor: O.length ? desc(O[0]) : '',
+          resto_n: O.length});
+      }
+    }
+    return out.sort((x, y) => d3.ascending(x.fecha, y.fecha));
+  }
+});
+
+dash.calc('calibres', {
+  title: 'Precios por calibre y día',
+  inputs: ['precios'],
+  fn: (precios) => {
+    const mid = (r) => (Number(r.yuan_kg_min) + Number(r.yuan_kg_max)) / 2;
+    const out = [];
+    for (const [k, rs] of d3.group(precios.filter((r) => r.yuan_kg_min !== ''), (r) => [r.fecha, r.mercado, r.variedad, r.calibre].join('|'))) {
+      const [fecha, mercado, variedad, calibre] = k.split('|');
+      const lots = rs.filter((r) => r.tipo === 'Lote'), refs = rs.filter((r) => r.tipo !== 'Lote');
+      out.push({k, fecha, mercado, variedad, calibre, calibre_orden: Number(rs[0].calibre_orden),
+        kg_min: lots.length ? Math.round(d3.min(lots, (r) => Number(r.yuan_kg_min))) : null,
+        kg_max: lots.length ? Math.round(d3.max(lots, (r) => Number(r.yuan_kg_max))) : null,
+        kg_med: lots.length ? Math.round(d3.median(lots, mid)) : null,
+        pedido_kg: refs.length ? Math.round(d3.median(refs, mid)) : null,
+        lotes: new Set(lots.map((r) => r.lote_id)).size,
+        cajas: lots.map((r) => `${r.formato} ${r.precio_min === r.precio_max ? r.precio_min : r.precio_min + '-' + r.precio_max}`).join(' · '),
+        marcas: [...new Set(lots.map((r) => r.marca))].join(', ')});
+    }
+    return out;
+  }
+});
+
+dash.calc('evolucion', {
+  title: 'Ventas para evolución',
+  inputs: ['precios'],
+  fn: (precios) => {
+    const c5 = (r) => (Number(r.yuan_kg_min) + Number(r.yuan_kg_max)) / 2 * 5;
+    const out = [];
+    for (const [k, rs] of d3.group(precios.filter((r) => r.tipo === 'Lote' && r.yuan_kg_min !== ''), (r) => [r.fecha, r.variedad, r.calibre, r.formato, r.mercado, r.flete || 'Aéreo'].join('|'))) {
+      const [fecha, variedad, calibre, formato, mercado, flete] = k.split('|');
+      out.push({fecha, variedad, calibre, calibre_orden: Number(rs[0].calibre_orden), formato, mercado,
+        color: /rainier/i.test(variedad) ? 'Amarilla' : 'Roja', flete, n: rs.length, suma: d3.sum(rs, c5), min: d3.min(rs, c5), max: d3.max(rs, c5)});
+    }
+    return out;
+  }
+});
+
+dash.calc('propios', {
+  title: 'Stock GLOBAL AG por mercado',
+  inputs: ['lotes'],
+  fn: (lotes) => {
+    const own = (m) => ['GLOBAL AG', 'COLCHAGUA'].some((o) => String(m).toUpperCase().includes(o));
+    const out = [];
+    for (const [k, rs] of d3.group(lotes, (r) => r.fecha + '|' + r.mercado)) {
+      const mine = rs.filter((r) => own(r.marca));
+      const p = d3.sum(mine, (r) => Number(r.pallets_total) || 0);
+      if (!p) continue;
+      const [fecha, mercado] = k.split('|');
+      out.push({fecha, mercado, pallets_propios: p, pallets_listados: d3.sum(rs, (r) => Number(r.pallets_total) || 0),
+        participacion: p / d3.sum(rs, (r) => Number(r.pallets_total) || 0),
+        movido_pct: d3.sum(mine, (r) => Number(r.pallets_movidos) || 0) / p});
+    }
+    return out;
+  }
+});
+
+document.querySelectorAll('.sw-own').forEach((e) => { e.style.background = dash.colors[0]; });
+document.querySelectorAll('.sw-rest').forEach((e) => { e.style.background = dash.colors[1]; });
+document.querySelectorAll('.sw-sh').forEach((e) => { e.style.background = dash.colors[2]; });
+document.querySelectorAll('.sw-gz').forEach((e) => { e.style.background = dash.colors[3]; });
+document.querySelectorAll('.sw-gbd').forEach((e) => { e.style.background = dash.colors[4]; });
+</script>
+
+<script>
+(function () {
+  const CZ = window.CZ;
+  dash.draw('fecha', (sel) => {
+    const f = CZ.fechas(); const cur = CZ.sel();
+    sel.replaceChildren(...f.slice().reverse().map((x) => new Option(CZ.fd(x) + '/' + x.slice(0, 4), x)));
+    if (cur) sel.value = cur;
+    sel.onchange = () => { CZ.fecha = sel.value; CZ.redraw(); };
+  });
+
+  const tRow = () => { if (CZ.status(['tendencia', 'lotes']) !== 'ok') return null; const f = CZ.sel(); return dash.data('tendencia').data.find((r) => r.fecha === f && r.variedad === 'Santina' && r.calibre === '3JD' && r.formato === 'Todas') || null; };
+  const pRow = () => { if (CZ.status(['propios', 'lotes']) !== 'ok') return null; const f = CZ.sel(); const rs = dash.data('propios').data.filter((r) => r.fecha === f); return rs.sort((a, b) => b.pallets_propios - a.pallets_propios)[0] || null; };
+  const setWhere = (el, w) => { if (w) el.setAttribute('data-where', w); else el.removeAttribute('data-where'); };
+  const txt = (name, get) => dash.draw(name, (el) => { const v = get(el); el.textContent = v == null ? '—' : v; });
+
+  txt('tk_fecha', () => { const f = CZ.status(['lotes']) === 'ok' ? CZ.sel() : null; return f ? CZ.fd(f) : null; });
+  const tw = (el, r) => setWhere(el, r ? `fecha=${r.fecha}&variedad=Santina&calibre=3JD&formato=Todas` : null);
+  txt('tk_resto', (el) => { const r = tRow(); tw(el, r); return r && r.resto_kg != null ? d3.format('.0f')(r.resto_kg) : null; });
+  txt('tk_global', (el) => { const r = tRow(); tw(el, r); return r && r.global_kg != null ? d3.format('.0f')(r.global_kg) : 'sin precio'; });
+  dash.draw('tk_brecha', (el) => {
+    const r = tRow(); tw(el, r); el.classList.remove('cz-up', 'cz-dn');
+    if (!r || r.brecha_pct == null) { el.textContent = '—'; return; }
+    el.textContent = d3.format('+.0%')(r.brecha_pct);
+    el.classList.add(r.brecha_pct > 0.05 ? 'cz-up' : 'cz-dn');
+  });
+  const pw = (el, r) => setWhere(el, r ? `fecha=${r.fecha}&mercado=${r.mercado}` : null);
+  txt('tk_mkt', (el) => { const r = pRow(); pw(el, r); return r ? r.mercado : 'ningún mercado'; });
+  txt('tk_pallets', (el) => { const r = pRow(); pw(el, r); return r ? CZ.num(r.pallets_propios) : '0'; });
+  txt('tk_share', (el) => { const r = pRow(); pw(el, r); return r ? CZ.pct(r.participacion) : null; });
+  dash.draw('tk_gmov', (el) => {
+    const r = pRow(); pw(el, r); el.classList.remove('cz-up', 'cz-dn');
+    if (!r) { el.textContent = '—'; return; }
+    el.textContent = CZ.pct(r.movido_pct);
+    const m = CZ.status(['mercado']) === 'ok' ? dash.data('mercado').data.find((x) => x.fecha === r.fecha && x.mercado === r.mercado) : null;
+    if (m && CZ.n(m.movido_pct) != null) el.classList.add(r.movido_pct < CZ.n(m.movido_pct) - 0.1 ? 'cz-up' : 'cz-dn');
+  });
+  txt('tk_mmov', (el) => {
+    const r = pRow(); if (!r || CZ.status(['mercado']) !== 'ok') { setWhere(el, null); return null; }
+    pw(el, r); const m = dash.data('mercado').data.find((x) => x.fecha === r.fecha && x.mercado === r.mercado);
+    return m && CZ.n(m.movido_pct) != null ? CZ.pct(CZ.n(m.movido_pct)) : 's/d';
+  });
+
+  dash.draw('vars', (el) => {
+    el.replaceChildren();
+    if (CZ.status(['precios']) !== 'ok') return;
+    const vs = [...new Set(dash.data('precios').data.filter((r) => r.tipo === 'Lote').flatMap((r) => r.variedad.split(' / ')))].sort();
+    [...CZ.vars].forEach((v) => { if (!vs.includes(v)) CZ.vars.delete(v); });
+    const all = document.createElement('button'); all.type = 'button'; all.className = 'cz-chip all'; all.textContent = 'Todas';
+    all.setAttribute('aria-pressed', String(!CZ.vars.size)); all.onclick = () => { CZ.vars.clear(); CZ.redraw(); };
+    el.append(all);
+    vs.forEach((v) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cz-chip'; b.textContent = v;
+      b.setAttribute('aria-pressed', String(CZ.vars.has(v)));
+      b.onclick = () => { CZ.vars.has(v) ? CZ.vars.delete(v) : CZ.vars.add(v); CZ.redraw(); };
+      el.append(b);
+    });
+  });
+
+  dash.draw('tvar', (sel) => {
+    if (CZ.status(['tendencia']) !== 'ok') { sel.replaceChildren(); return; }
+    const vs = [...new Set(dash.data('tendencia').data.map((r) => r.variedad))].filter((v) => v !== 'Todas').sort();
+    if (CZ.tvar !== 'Todas' && !vs.includes(CZ.tvar)) CZ.tvar = 'Todas';
+    sel.replaceChildren(new Option('Todas las variedades', 'Todas'), ...vs.map((v) => new Option(v, v)));
+    sel.value = CZ.tvar;
+    sel.onchange = () => { CZ.tvar = sel.value; dash.draw('tcal'); dash.draw('tfmt'); dash.draw('trend'); };
+  });
+
+  dash.draw('tcal', (sel) => {
+    if (CZ.status(['tendencia']) !== 'ok') { sel.replaceChildren(); return; }
+    const cs = CZ.ORD.filter((c) => dash.data('tendencia').data.some((r) => r.variedad === CZ.tvar && r.calibre === c));
+    if (!cs.includes(CZ.tcal)) CZ.tcal = cs.includes('3JD') ? '3JD' : cs[cs.length - 1];
+    sel.replaceChildren(...cs.map((c) => new Option(c, c)));
+    sel.value = CZ.tcal;
+    sel.onchange = () => { CZ.tcal = sel.value; dash.draw('tfmt'); dash.draw('trend'); };
+  });
+
+  dash.draw('tfmt', (sel) => {
+    if (CZ.status(['tendencia']) !== 'ok') { sel.replaceChildren(); return; }
+    const order = ['2kg', '2.5kg', '2x2.2kg', '2x2.5kg', '5kg'];
+    const fs = [...new Set(dash.data('tendencia').data.filter((r) => r.variedad === CZ.tvar && r.calibre === CZ.tcal && r.formato !== 'Todas' && r.formato !== 'Promedio').map((r) => r.formato))]
+      .sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+    if (CZ.tfmt !== 'Todas' && CZ.tfmt !== 'Promedio' && !fs.includes(CZ.tfmt)) CZ.tfmt = 'Todas';
+    sel.replaceChildren(new Option('Todas las cajas (mediana)', 'Todas'), new Option('¥/kg promedio, todas las cajas', 'Promedio'), ...fs.map((f) => new Option(f.replace('x', '×'), f)));
+    sel.value = CZ.tfmt;
+    sel.onchange = () => { CZ.tfmt = sel.value; dash.draw('trend'); };
+  });
+
+  dash.draw('caltab', (tb) => {
+    tb.replaceChildren();
+    if (CZ.status(['calibres', 'lotes']) !== 'ok') return;
+    const f = CZ.sel();
+    const cols = ['mercado', 'variedad', 'calibre', 'kg_min', 'kg_max', 'kg_med', 'pedido_kg', 'lotes', 'cajas', 'marcas'];
+    const numc = new Set(['kg_min', 'kg_max', 'kg_med', 'pedido_kg', 'lotes']);
+    const hide = new Set(['pedido_kg', 'lotes', 'marcas']);
+    const rows = dash.data('calibres').data.filter((r) => r.fecha === f && CZ.varOk(r.variedad))
+      .sort((a, b) => d3.ascending(a.variedad, b.variedad) || d3.ascending(a.calibre_orden, b.calibre_orden) || d3.descending(a.mercado, b.mercado));
+    rows.forEach((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = r.k; if (CZ.isOwn(r.marcas)) tr.className = 'own';
+      cols.forEach((c) => { const td = document.createElement('td'); td.textContent = r[c] == null ? '' : String(r[c]); if (numc.has(c)) td.classList.add('n'); if (hide.has(c)) td.classList.add('hs'); tr.append(td); });
+      tb.append(tr);
+    });
+  });
+
+  dash.draw('tiles', (el) => {
+    if (!CZ.box(el, ['mercado', 'lotes'])) return;
+    const f = CZ.sel();
+    const rs = dash.data('mercado').data.filter((r) => r.fecha === f).sort((a, b) => d3.descending(a.mercado, b.mercado));
+    const nm = {SH: 'Shanghai (SH)', GZ: 'Guangzhou (GZ)', GBD: 'Gaobeidian (GBD)'};
+    rs.forEach((r) => {
+      const c = document.createElement('div'); c.className = 'cz-card';
+      const h = document.createElement('h2'); h.textContent = nm[r.mercado] || r.mercado; c.append(h);
+      const k = document.createElement('div'); k.className = 'cz-mk';
+      const kp = (field, label, val) => {
+        const d = document.createElement('div'); const v = document.createElement('span'); v.className = 'v';
+        v.textContent = val;
+        const l = document.createElement('span'); l.className = 'l'; l.textContent = label; d.append(v, l); k.append(d);
+      };
+      kp('llegadas_p', 'pallets llegados', CZ.n(r.llegadas_p) != null ? CZ.num(+r.llegadas_p) : '—');
+      if (CZ.n(r.stock_total_p) != null) kp('stock_total_p', 'stock total p', CZ.num(+r.stock_total_p));
+      kp('movido_pct', 'movido', CZ.n(r.movido_pct) != null ? CZ.pct(+r.movido_pct) : 's/d');
+      c.append(k);
+      const pills = document.createElement('div');
+      [['Calidad', r.calidad], ['Sentimiento', r.sentimiento]].forEach(([a, b]) => { if (b) { const p = document.createElement('span'); p.className = 'cz-pill'; p.textContent = `${a}: ${b}`; pills.append(p); } });
+      c.append(pills);
+      const n = document.createElement('p'); n.className = 'cz-note'; n.style.marginBottom = '0'; n.textContent = r.nota; c.append(n);
+      el.append(c);
+    });
+    if (!rs.length) { const p = document.createElement('p'); p.className = 'cz-note'; p.textContent = 'Sin resumen de mercado para esta fecha.'; el.append(p); }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const CZ = window.CZ;
+  const axisStyle = (g) => { g.attr('font-size', null).attr('font-family', null); g.selectAll('text').style('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)'); g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'); };
+  const measure = (svg, strs) => { const t = svg.append('text').style('font-size', 'var(--cds-font-size-caption)'); let m = 0; strs.forEach((s) => { t.text(s); m = Math.max(m, t.node().getComputedTextLength()); }); t.remove(); return m; };
+
+  dash.draw('trend', (el) => {
+    if (!CZ.box(el, ['tendencia'])) return;
+    const cal = CZ.tcal;
+    const rows = dash.data('tendencia').data.filter((r) => r.variedad === CZ.tvar && r.calibre === cal && r.formato === CZ.tfmt);
+    if (!rows.length) { const p = document.createElement('p'); p.className = 'cz-note'; p.textContent = 'Sin precios para esta variedad y calibre.'; el.append(p); return; }
+    const W = Math.max(280, el.clientWidth), H = 300;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const series = [
+      {k: 'global_kg', d: 'global_det', name: 'GLOBAL AG', color: dash.colors[0], dash: null},
+      {k: 'resto_kg', d: 'resto_det', name: 'Resto', color: dash.colors[1], dash: null},
+      {k: 'pedido_kg', d: 'pedido_det', name: 'Pedido', color: 'var(--cds-chart-reference)', dash: '4 4'}];
+    const vals = rows.flatMap((r) => series.map((s) => r[s.k])).filter((v) => v != null);
+    if (!vals.length) return;
+    const y = d3.scaleLinear([0, d3.max(vals) * 1.1], [H - 24, 8]).nice();
+    const ml = measure(svg, y.ticks(5).map((v) => d3.format(',')(v))) + 10;
+    const mr = measure(svg, series.map((s) => s.name + ' 0000')) + 14;
+    const x = d3.scalePoint(rows.map((r) => r.fecha), [ml + 8, W - mr]).padding(0.2);
+    svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5).tickSize(0).tickPadding(6)).call(axisStyle).call((g) => g.select('.domain').remove());
+    const tstep = Math.max(1, Math.ceil(x.domain().length / Math.max(2, Math.floor((W - mr - ml) / 42))));
+    svg.append('g').attr('transform', `translate(0,${H - 24})`).call(d3.axisBottom(x).tickValues(x.domain().filter((f, i) => i % tstep === 0)).tickFormat(CZ.fd).tickSize(0).tickPadding(8)).call(axisStyle);
+    const ends = [];
+    series.forEach((s) => {
+      const pts = rows.filter((r) => r[s.k] != null);
+      svg.append('path').datum(rows).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('stroke-dasharray', s.dash)
+        .attr('d', d3.line().defined((r) => r[s.k] != null).x((r) => x(r.fecha)).y((r) => y(r[s.k])));
+      svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (r) => x(r.fecha)).attr('cy', (r) => y(r[s.k])).attr('r', 3).style('fill', s.color);
+      const last = pts[pts.length - 1]; if (last) ends.push({s, y: y(last[s.k]), v: last[s.k], x: x(last.fecha)});
+    });
+    ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+    ends.forEach((e) => svg.append('text').attr('x', W - mr + 6).attr('y', e.y).attr('dy', '0.35em').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text(`${e.s.name} ${d3.format('.0f')(e.v)}`));
+    const tip = CZ.tip(el);
+    const rule = svg.append('line').attr('y1', 8).attr('y2', H - 24).style('stroke', 'var(--cds-chart-reference)').style('opacity', 0);
+    svg.append('rect').attr('x', ml).attr('y', 0).attr('width', W - mr - ml).attr('height', H - 24).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const r = rows.reduce((a, b) => Math.abs(x(b.fecha) - px) < Math.abs(x(a.fecha) - px) ? b : a);
+        rule.attr('x1', x(r.fecha)).attr('x2', x(r.fecha)).style('opacity', 1);
+        const aggw = CZ.tfmt === 'Promedio' ? 'promedio' : 'mediana';
+        CZ.tipLines(tip, `${CZ.tvar === 'Todas' ? 'Todas las variedades' : CZ.tvar} ${cal} · ${CZ.tfmt === 'Todas' ? 'todas las cajas' : CZ.tfmt === 'Promedio' ? 'promedio ¥/kg, todas las cajas' : CZ.tfmt.replace('x', '×')} · ${CZ.fd(r.fecha)}`, []);
+        const add = (cls, text) => { const d = document.createElement('div'); d.className = cls; d.textContent = text; tip.lastChild.append(d); };
+        const grp = (s, title) => {
+          const g = document.createElement('div'); g.className = 'grp';
+          const h = document.createElement('div');
+          if (s) { const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = s.dash ? 'var(--cds-chart-reference)' : s.color; h.append(sw); }
+          h.append(document.createTextNode(title)); g.append(h); tip.append(g);
+        };
+        const kg = (v) => v == null ? '—' : d3.format('.0f')(v) + ' ¥/kg';
+        const lines = (t) => (t || '').split('\n').filter(Boolean);
+        grp(series[0], `GLOBAL AG${lines(r.ga_det).length ? '' : ': sin venta con precio'}`);
+        lines(r.ga_det).forEach((t) => add('det low', t));
+        grp(series[0], `COLCHAGUA${lines(r.col_det).length ? '' : ': sin venta con precio'}`);
+        lines(r.col_det).forEach((t) => add('det low', t));
+        grp(series[1], `Resto: ${aggw} ${kg(r.resto_kg)} (${r.resto_n} ventas)`);
+        if (r.resto_mejor) add('det', '▲ Mejor: ' + r.resto_mejor);
+        if (r.resto_peor && r.resto_n > 1) add('det', '▼ Peor: ' + r.resto_peor);
+        grp(series[2], `Precio pedido: ${aggw} ${kg(r.pedido_kg)}`);
+        CZ.place(el, tip, ev);
+      })
+      .on('pointerleave', () => { tip.hidden = true; rule.style('opacity', 0); });
+  });
+
+  dash.draw('mov', (el) => {
+    if (!CZ.box(el, ['mercado'])) return;
+    const rows = dash.data('mercado').data;
+    const fechas = [...new Set(rows.map((r) => r.fecha))].sort();
+    const W = Math.max(280, el.clientWidth), H = 300, ml = 40;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const x0 = d3.scaleBand(fechas, [ml, W - 8]).padding(0.25);
+    const x1 = d3.scaleBand(['SH', 'GZ', 'GBD'], [0, x0.bandwidth()]).padding(0.1);
+    const y = d3.scaleLinear([0, 1], [H - 24, 8]);
+    svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(4, '.0%').tickSize(0).tickPadding(6)).call(axisStyle).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - 24})`).call(d3.axisBottom(x0).tickValues(fechas.filter((f, i) => i % Math.max(1, Math.ceil(fechas.length / Math.max(2, Math.floor((W - ml) / 42)))) === 0)).tickFormat(CZ.fd).tickSize(0).tickPadding(8)).call(axisStyle);
+    const col = {SH: dash.colors[2], GZ: dash.colors[3], GBD: dash.colors[4]};
+    const bw = Math.min(32, x1.bandwidth());
+    const tip = CZ.tip(el);
+    svg.append('g').selectAll('rect').data(rows.filter((r) => CZ.n(r.movido_pct) != null)).join('rect')
+      .attr('x', (r) => x0(r.fecha) + x1(r.mercado) + (x1.bandwidth() - bw) / 2).attr('width', bw)
+      .attr('y', (r) => y(+r.movido_pct)).attr('height', (r) => y(0) - y(+r.movido_pct)).attr('rx', 3)
+      .style('fill', (r) => col[r.mercado]).style('opacity', (r) => r.fecha === CZ.sel() ? 1 : 0.55)
+      .on('pointermove', (ev, r) => { CZ.tipLines(tip, `${r.mercado} · ${CZ.fd(r.fecha)}`, [[col[r.mercado], `Movido ${CZ.pct(+r.movido_pct)}`], [null, `Llegados ${r.llegadas_p} p`]]); CZ.place(el, tip, ev); })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+
+  dash.draw('rango', (el) => {
+    if (!CZ.box(el, ['precios', 'lotes'])) return;
+    const f = CZ.sel();
+    const ORD = CZ.ORD;
+    const rows = dash.data('precios').data.filter((r) => r.fecha === f && r.yuan_kg_min !== '' && CZ.varOk(r.variedad))
+      .map((r) => ({...r, a: +r.yuan_kg_min, b: +r.yuan_kg_max, own: r.tipo === 'Lote' && CZ.isOwn(r.marca), ref: r.tipo !== 'Lote'}));
+    if (!rows.length) { const p = document.createElement('p'); p.className = 'cz-note'; p.textContent = 'Sin precios en este reporte.'; el.append(p); return; }
+    const cals = ORD.filter((c) => rows.some((r) => r.calibre === c));
+    const byCal = d3.group(rows, (r) => r.calibre);
+    const rowH = 15, gap = 14;
+    let yy = 8; const pos = new Map(); const bands = [];
+    cals.forEach((c) => { const rs = byCal.get(c).sort((p, q) => d3.ascending(p.ref, q.ref) || d3.ascending(p.a, q.a)); const y0 = yy; rs.forEach((r) => { pos.set(r, yy + rowH / 2); yy += rowH; }); bands.push({c, y0, y1: yy}); yy += gap; });
+    const H = yy + 18, W = Math.max(280, el.clientWidth);
+    el.style.minHeight = H + 'px';
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const cap = Math.min(d3.max(rows, (r) => r.b), (d3.median(rows, (r) => r.b) || 1) * 2.5);
+    const lab = (r) => (r.ref ? `Pedido ${r.mercado} ${r.formato}` : `${r.marca} · ${r.mercado}`) + (r.b > cap ? ` · ${r.variedad} ${d3.format('.0f')(r.a)}${r.b !== r.a ? '-' + d3.format('.0f')(r.b) : ''} ¥/kg →` : '');
+    const ml = measure(svg, cals) + 12;
+    const mr = Math.min(W * 0.42, measure(svg, rows.map(lab)) + 12);
+    const x = d3.scaleLinear([0, cap * 1.05], [ml, W - mr]).nice().clamp(true);
+    svg.append('g').selectAll('line').data(x.ticks(5)).join('line').attr('x1', x).attr('x2', x).attr('y1', 4).attr('y2', H - 18).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').attr('transform', `translate(0,${H - 18})`).call(d3.axisBottom(x).ticks(5).tickSize(0).tickPadding(6)).call(axisStyle).call((g) => g.select('.domain').remove());
+    svg.append('g').selectAll('text').data(bands).join('text').attr('x', 0).attr('y', (b) => (b.y0 + b.y1) / 2).attr('dy', '0.35em')
+      .style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 'var(--cds-font-weight-medium)').style('fill', 'var(--color-fg)').text((b) => b.c);
+    const color = (r) => r.own ? dash.colors[0] : r.ref ? 'var(--cds-chart-reference)' : 'var(--cds-chart-muted)';
+    const g = svg.append('g').selectAll('g').data(rows).join('g');
+    g.append('line').attr('x1', (r) => x(r.a)).attr('x2', (r) => Math.max(x(r.b), x(r.a) + 0.01)).attr('y1', (r) => pos.get(r)).attr('y2', (r) => pos.get(r))
+      .style('stroke', color).attr('stroke-width', (r) => r.ref ? 2 : 6).attr('stroke-linecap', 'round').attr('stroke-dasharray', (r) => r.ref ? '4 3' : null);
+    g.filter((r) => !r.ref).append('circle').attr('cx', (r) => x((r.a + r.b) / 2)).attr('cy', (r) => pos.get(r)).attr('r', 3.5).style('fill', color);
+    g.append('text').attr('x', W - mr + 8).attr('y', (r) => pos.get(r)).attr('dy', '0.35em').style('font-size', 'var(--cds-font-size-caption)')
+      .style('fill', (r) => r.own ? 'var(--color-fg)' : 'var(--color-fg-muted)').style('font-weight', (r) => r.own ? 600 : null).text(lab)
+      .each(function () { const avail = mr - 12; let t = this.textContent; while (t.length > 4 && this.getComputedTextLength() > avail) { t = t.slice(0, -2); this.textContent = t + '…'; } });
+    const tip = CZ.tip(el);
+    g.append('rect').attr('x', ml).attr('width', W - ml).attr('y', (r) => pos.get(r) - rowH / 2).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointermove', (ev, r) => {
+        const pc = r.precio_min === r.precio_max ? r.precio_min : `${r.precio_min}-${r.precio_max}`;
+        const kg = r.a === r.b ? d3.format('.0f')(r.a) : `${d3.format('.0f')(r.a)}-${d3.format('.0f')(r.b)}`;
+        CZ.tipLines(tip, `${r.calibre} · ${r.mercado}`, [[r.ref ? null : color(r), r.ref ? 'Precio pedido mercado' : r.marca], [null, `${r.variedad} · caja ${r.formato}`], [null, `${pc} ¥/caja · ${kg} ¥/kg`]]);
+        CZ.place(el, tip, ev);
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+
+  dash.draw('tabla', (tb) => {
+    tb.replaceChildren();
+    if (CZ.status(['lotes']) !== 'ok') return;
+    const f = CZ.sel();
+    const cols = ['mercado', 'llegada', 'importador', 'marca', 'variedad', 'caja_kg', 'pallets_total', 'pallets_movidos', 'pallets_restantes', 'precios', 'estado'];
+    const numc = new Set(['pallets_total', 'pallets_movidos', 'pallets_restantes']);
+    const hide = new Set(['llegada', 'caja_kg', 'pallets_restantes', 'estado']);
+    dash.data('lotes').data.filter((r) => r.fecha === f && CZ.varOk(r.variedad))
+      .sort((a, b) => d3.descending(a.mercado, b.mercado) || d3.descending(a.llegada, b.llegada) || d3.descending(+a.pallets_total || 0, +b.pallets_total || 0))
+      .forEach((r) => {
+        const tr = document.createElement('tr'); tr.dataset.key = r.lote_id; if (CZ.isOwn(r.marca)) tr.className = 'own';
+        cols.forEach((c) => { const td = document.createElement('td'); td.textContent = r[c] == null ? '' : r[c]; if (numc.has(c)) td.classList.add('n'); if (hide.has(c)) td.classList.add('hs'); tr.append(td); });
+        tb.append(tr);
+      });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const CZ = window.CZ, E = CZ.ev;
+  const FMT = ['2kg', '2.5kg', '4x1kg', '2x2.2kg', '2x2.5kg', '5kg'];
+  const ordOf = {variedad: () => 0, calibre: (v) => CZ.ORD.indexOf(v), formato: (v) => FMT.indexOf(v), mercado: (v) => ['SH', 'GZ', 'GBD'].indexOf(v), color: (v) => ['Roja', 'Amarilla'].indexOf(v), flete: () => 0};
+  const label = (dim, v) => dim === 'formato' ? v.replace('x', '×') : dim === 'variedad' ? v.toUpperCase() : v;
+  const ok = () => CZ.status(['evolucion']) === 'ok';
+  const all = () => ok() ? dash.data('evolucion').data : [];
+  const singles = ['calibre', 'mercado', 'color', 'flete'];
+  const rows = () => all().filter((r) => (!E.vars.size || E.vars.has(r.variedad)) && (!E.fmts.size || E.fmts.has(r.formato)) && singles.every((d) => E[d] === 'Todos' || r[d] === E[d]));
+  const evNames = ['ev_var', 'ev_var_txt', 'ev_cal', 'ev_fmt', 'ev_fmt_txt', 'ev_mkt', 'ev_col', 'ev_fle', 'ev_n', 'ev_chart', 'ev_leg'];
+  const evDraw = (skip) => evNames.filter((n) => n !== skip).forEach((n) => dash.draw(n));
+  const vals = (dim) => [...new Set(all().map((r) => r[dim]))].sort((a, b) => ordOf[dim](a) - ordOf[dim](b) || d3.ascending(a, b));
+
+  document.querySelectorAll('.cz-tab').forEach((b) => {
+    b.setAttribute('aria-selected', String(b.dataset.dim === E.dim));
+    b.addEventListener('click', () => { E.dim = b.dataset.dim; document.querySelectorAll('.cz-tab').forEach((x) => x.setAttribute('aria-selected', String(x === b))); evDraw(); });
+  });
+  document.addEventListener('click', (ev) => { document.querySelectorAll('.cz-dd[open]').forEach((d) => { if (!d.contains(ev.target)) d.open = false; }); });
+
+  const multi = (name, dim, set, allLabel) => {
+    dash.draw(name, (el) => {
+      el.replaceChildren(); if (!ok()) return;
+      const vs = vals(dim); [...set].forEach((v) => { if (!vs.includes(v)) set.delete(v); });
+      const mk = (text, checked, onchange, cls) => { const l = document.createElement('label'); if (cls) l.className = cls; const c = document.createElement('input'); c.type = 'checkbox'; c.checked = checked; c.onchange = onchange; l.append(c, document.createTextNode(text)); el.append(l); };
+      mk(allLabel, !set.size, () => { set.clear(); evDraw(); }, 'cz-ddall');
+      vs.forEach((v) => mk(label(dim, v), set.has(v), (e) => { e.target.checked ? set.add(v) : set.delete(v); evDraw(name); }));
+    });
+    dash.draw(name + '_txt', (el) => { el.textContent = !ok() ? '—' : set.size ? [...set].map((v) => label(dim, v)).join(', ') : allLabel; });
+  };
+  multi('ev_var', 'variedad', E.vars, 'Todas las variedades');
+  multi('ev_fmt', 'formato', E.fmts, 'Todas las cajas');
+  const sel = (name, dim, allLabel) => dash.draw(name, (s) => {
+    if (!ok()) { s.replaceChildren(); return; }
+    const vs = vals(dim);
+    if (E[dim] !== 'Todos' && !vs.includes(E[dim])) E[dim] = 'Todos';
+    s.replaceChildren(new Option(allLabel, 'Todos'), ...vs.map((v) => new Option(label(dim, v), v)));
+    s.value = E[dim]; s.onchange = () => { E[dim] = s.value; evDraw(name); };
+  });
+  sel('ev_cal', 'calibre', 'Todos los calibres');
+  sel('ev_mkt', 'mercado', 'Todos los mercados');
+  sel('ev_col', 'color', 'Todos los colores');
+  sel('ev_fle', 'flete', 'Todos los fletes');
+
+  dash.draw('ev_n', (el) => { el.textContent = ok() ? `${d3.sum(rows(), (r) => r.n)} ventas con precio` : '—'; });
+
+  const seriesOf = (rs) => {
+    const n = d3.rollup(rs, (v) => d3.sum(v, (r) => r.n), (r) => r[E.dim]);
+    const vs = [...n.keys()];
+    return E.dim === 'variedad' && !E.vars.size
+      ? vs.sort((a, b) => n.get(b) - n.get(a)).slice(0, 8)
+      : vs.sort((a, b) => ordOf[E.dim](a) - ordOf[E.dim](b) || d3.ascending(a, b));
+  };
+
+  dash.draw('ev_leg', (el) => {
+    el.replaceChildren(); if (!ok()) return;
+    const rs = rows(); const ss = seriesOf(rs);
+    ss.forEach((v, i) => { const sp = document.createElement('span'); const d = document.createElement('i'); d.style.background = dash.colors[i % dash.colors.length]; sp.append(d, document.createTextNode(label(E.dim, v))); el.append(sp); });
+    const extra = E.dim === 'variedad' && !E.vars.size ? new Set(rs.map((r) => r.variedad)).size - ss.length : 0;
+    if (extra > 0) { const t = document.createElement('span'); t.textContent = `+${extra} variedades con menos ventas (elígelas en el filtro)`; el.append(t); }
+  });
+
+  dash.draw('ev_chart', (el) => {
+    if (!CZ.box(el, ['evolucion'])) return;
+    const rs = rows(); const ss = seriesOf(rs);
+    const fechas = [...new Set(all().map((r) => r.fecha))].sort();
+    if (!rs.length) { const p = document.createElement('p'); p.className = 'cz-note'; p.textContent = 'Sin ventas con precio para estos filtros.'; el.append(p); return; }
+    const agg = d3.rollup(rs, (v) => ({n: d3.sum(v, (r) => r.n), avg: d3.sum(v, (r) => r.suma) / d3.sum(v, (r) => r.n), min: d3.min(v, (r) => r.min), max: d3.max(v, (r) => r.max)}), (r) => r[E.dim], (r) => r.fecha);
+    const W = Math.max(280, el.clientWidth), H = 360, mb = 40;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const vmax = d3.max(ss, (s) => d3.max([...(agg.get(s) || new Map()).values()], (d) => d.avg)) || 1;
+    const y = d3.scaleLinear([0, vmax * 1.1], [H - mb, 10]).nice();
+    const tf = (v) => '¥' + d3.format(',')(v);
+    const tm = svg.append('text').style('font-size', 'var(--cds-font-size-caption)'); let ml = 0;
+    y.ticks(5).forEach((v) => { tm.text(tf(v)); ml = Math.max(ml, tm.node().getComputedTextLength()); }); tm.remove(); ml += 30;
+    const x = d3.scalePoint(fechas, [ml + 10, W - 16]).padding(0.1);
+    svg.append('text').attr('transform', `translate(10,${(H - mb) / 2}) rotate(-90)`).attr('text-anchor', 'middle').attr('dy', '0.35em').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text('¥ / caja 5 kg');
+    svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+    const ax = (g) => { g.attr('font-size', null).attr('font-family', null); g.selectAll('text').style('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)'); g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'); };
+    svg.append('g').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(tf).tickSize(0).tickPadding(6)).call(ax).call((g) => g.select('.domain').remove());
+    const step = Math.max(1, Math.ceil(fechas.length / Math.max(2, Math.floor((W - ml) / 44))));
+    svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickValues(fechas.filter((f, i) => i % step === 0)).tickFormat(CZ.fd).tickSize(0).tickPadding(8)).call(ax)
+      .selectAll('text').attr('transform', 'rotate(-35)').style('text-anchor', 'end');
+    ss.forEach((s, i) => {
+      const m = agg.get(s) || new Map(); const c = dash.colors[i % dash.colors.length];
+      const pts = fechas.map((f) => ({f, d: m.get(f)}));
+      svg.append('path').datum(pts).attr('fill', 'none').style('stroke', c).attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round')
+        .attr('d', d3.line().defined((p) => p.d).x((p) => x(p.f)).y((p) => y(p.d.avg)));
+      svg.append('g').selectAll('circle').data(pts.filter((p) => p.d)).join('circle').attr('cx', (p) => x(p.f)).attr('cy', (p) => y(p.d.avg)).attr('r', 3.5).style('fill', c);
+    });
+    const tip = CZ.tip(el);
+    const rule = svg.append('line').attr('y1', 10).attr('y2', H - mb).style('stroke', 'var(--cds-chart-reference)').style('opacity', 0);
+    svg.append('rect').attr('x', ml).attr('y', 0).attr('width', W - ml).attr('height', H - mb).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const f = fechas.reduce((a, b) => Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a);
+        rule.attr('x1', x(f)).attr('x2', x(f)).style('opacity', 1);
+        const ls = ss.map((s, i) => { const d = (agg.get(s) || new Map()).get(f); return d ? [dash.colors[i % dash.colors.length], `${label(E.dim, s)}: ${tf(Math.round(d.avg))} (${d.n} ventas, ${tf(Math.round(d.min))}–${tf(Math.round(d.max))})`] : null; }).filter(Boolean);
+        CZ.tipLines(tip, `${CZ.fd(f)} · ¥ por caja 5 kg`, ls.length ? ls : [[null, 'Sin ventas con precio']]);
+        CZ.place(el, tip, ev);
+      })
+      .on('pointerleave', () => { tip.hidden = true; rule.style('opacity', 0); });
+  });
+})();
+</script>
+
+<script>
+dash.calc('marcas', {
+  title: 'Ventas por exportadora vs mercado',
+  inputs: ['precios'],
+  fn: (precios) => {
+    const RULES = [
+      [/GLOBAL AG|雪山/, 'GLOBAL AG'], [/COLCHAGUA/, 'COLCHAGUA'],
+      [/LUCKY LION|RICO|GOLDEN PENGUIN|GOLD PENGUIN|ANAKENA|美芮|MERRY/, 'ANAKENA'],
+      [/SFG|SAN FRANCISCO|GARCES|YELLOW DREAM|RED DREAM|^LUCKY$|^LUCKY /, 'GARCES'],
+      [/WONDER ?FRUIT|波板|波P|ZANA|COPEFRUT/, 'COPEFRUT'], [/RETO|GEOFRUT|^COOL$/, 'GEOFRUT'],
+      [/ALMAHUE|^ALM|AMAHUE/, 'ALMAHUE'], [/FLAVOURFUL|FAVOURFUL|DELIGHT|BLUE P|蓝P|RANCO/, 'RANCO'],
+      [/C&L|JOYVIO|QUINTA|FRESH CHERR|^CL$/, 'C&L'], [/^PENGUIN$|GREENTREE|AGUA SANTA/, 'AGUA SANTA'],
+      [/DOLE|PRIMORE|FRUIT STAR|金都乐|蓝天白云/, 'DOLE'], [/LUX|LECAROS/, 'LECAROS'], [/TUNICHE|TUCHINE|WINNIE/, 'TUNICHE'],
+      [/VERFRUT|UNIFRUTTI/, 'VERFRUT'], [/MISS ?O|FRUSAN/, 'FRUSAN'], [/PRIZE|RED PIG|RED PASSION/, 'PRIZE'],
+      [/^DDC/, 'DDC'], [/RINO|犀牛/, 'RINOFRUIT'], [/AGROVIC/, 'AGROVIC'], [/XSUR/, 'XSUR'], [/GOLD ANDA|金安达/, 'GOLD ANDA'],
+      [/CAMPOSOL|COMPOSOL/, 'CAMPOSOL'], [/PROVEX/, 'PROVIDENCE'], [/7\.? ?PINTACHAS|^LQ/, 'LQ FRUIT'], [/FENIX|FIRE HORSE/, 'QUELEN']];
+    const exp = (m) => { const u = String(m || '').toUpperCase().trim(); for (const [re, e] of RULES) if (re.test(u)) return e; return u.replace(/\s*\(.*\)\s*/g, '').trim() || u; };
+    const mid = (r) => (Number(r.yuan_kg_min) + Number(r.yuan_kg_max)) / 2;
+    const lots = precios.filter((r) => r.tipo === 'Lote' && r.yuan_kg_min !== '' && r.yuan_kg_min != null);
+    const med = new Map([...d3.group(lots, (r) => [r.fecha, r.variedad, r.calibre, r.flete || 'Aéreo'].join('|'))].filter(([, v]) => v.length >= 3).map(([k, v]) => [k, d3.median(v, mid)]));
+    return lots.map((r) => {
+      const m = med.get([r.fecha, r.variedad, r.calibre, r.flete || 'Aéreo'].join('|'));
+      return {precio_id: r.precio_id, fecha: r.fecha, mercado: r.mercado, flete: r.flete || 'Aéreo', exportadora: exp(r.marca), marca: r.marca,
+        variedad: r.variedad, calibre: r.calibre, formato: r.formato, kg: mid(r), mercado_kg: m == null ? null : m, dif_pct: m ? mid(r) / m - 1 : null};
+    });
+  }
+});
+</script>
+
+<script>
+(function () {
+  const CZ = window.CZ;
+  (window.CZ_LATE || []).forEach((f) => f());
+  const X = CZ.ex = CZ.ex || {variedad: 'Todas', calibre: 'Todos', flete: 'Todos', mercado: 'Todos', medida: 'dif'};
+  const OWN = new Set(['GLOBAL AG', 'COLCHAGUA']);
+  const ok = () => CZ.status(['marcas']) === 'ok';
+  const all = () => ok() ? dash.data('marcas').data : [];
+  const rows = () => all().filter((r) => (X.variedad === 'Todas' || r.variedad === X.variedad) && (X.calibre === 'Todos' || r.calibre === X.calibre)
+    && (X.flete === 'Todos' || r.flete === X.flete) && (X.mercado === 'Todos' || r.mercado === X.mercado) && (X.medida !== 'dif' || r.dif_pct != null));
+  const names = ['ex_var', 'ex_cal', 'ex_fle', 'ex_mkt', 'ex_med', 'ex_n', 'ex_take', 'ex_chart'];
+  const redraw = () => names.forEach((n) => dash.draw(n));
+  const sel = (name, key, allv, allLabel, valsFn) => dash.draw(name, (s) => {
+    if (!ok()) { s.replaceChildren(); return; }
+    const vs = valsFn();
+    if (X[key] !== allv && !vs.includes(X[key])) X[key] = allv;
+    s.replaceChildren(new Option(allLabel, allv), ...vs.map((v) => new Option(v, v)));
+    s.value = X[key]; s.onchange = () => { X[key] = s.value; redraw(); };
+  });
+  const cnt = (k) => d3.rollup(all(), (v) => v.length, (r) => r[k]);
+  sel('ex_var', 'variedad', 'Todas', 'Todas las variedades', () => { const c = cnt('variedad'); return [...c.keys()].sort((a, b) => c.get(b) - c.get(a)); });
+  sel('ex_cal', 'calibre', 'Todos', 'Todos los calibres', () => CZ.ORD.filter((c) => all().some((r) => r.calibre === c && (X.variedad === 'Todas' || r.variedad === X.variedad))));
+  sel('ex_fle', 'flete', 'Todos', 'Aéreo y marítimo', () => [...new Set(all().map((r) => r.flete))].sort());
+  sel('ex_mkt', 'mercado', 'Todos', 'Todos los mercados', () => ['SH', 'GZ', 'GBD'].filter((m) => all().some((r) => r.mercado === m)));
+  dash.draw('ex_med', (s) => {
+    s.replaceChildren(new Option('% vs mercado (mismo día, variedad y calibre)', 'dif'), new Option('¥/kg promedio', 'kg'));
+    s.value = X.medida; s.onchange = () => { X.medida = s.value; redraw(); };
+  });
+  const agg = () => {
+    const g = d3.rollup(rows(), (v) => ({n: v.length, dif: d3.mean(v.filter((r) => r.dif_pct != null), (r) => r.dif_pct), kg: d3.mean(v, (r) => r.kg),
+      det: v.slice().sort((a, b) => d3.descending(a.fecha, b.fecha)).slice(0, 6)}), (r) => r.exportadora);
+    return [...g].map(([e, d]) => ({e, ...d, own: OWN.has(e)})).filter((d) => d.own || d.n >= 3);
+  };
+  dash.draw('ex_n', (el) => { el.textContent = ok() ? `${rows().length} ventas con precio` : '—'; });
+  dash.draw('ex_take', (el) => {
+    if (!ok()) { el.textContent = '—'; return; }
+    const a = agg(); const g = a.find((d) => d.e === 'GLOBAL AG');
+    if (!g) { el.textContent = 'GLOBAL AG no tiene ventas con precio para estos filtros.'; return; }
+    const by = a.filter((d) => d.dif != null).sort((p, q) => q.dif - p.dif); const pos = by.findIndex((d) => d.e === 'GLOBAL AG') + 1;
+    el.textContent = `GLOBAL AG: ${g.dif != null ? d3.format('+.0%')(g.dif) + ' vs mercado' : 'sin grupo comparable'}, ${d3.format('.0f')(g.kg)} ¥/kg promedio en ${g.n} ventas` + (pos ? ` · puesto ${pos} de ${by.length} exportadoras.` : '.') + (g.n < 5 ? ' Ojo: muestra chica.' : '');
+  });
+  dash.draw('ex_chart', (el) => {
+    if (!CZ.box(el, ['marcas'])) return;
+    const key = X.medida;
+    const a = agg().filter((d) => d[key] != null).sort((p, q) => q[key] - p[key]);
+    if (!a.length) { const p = document.createElement('p'); p.className = 'cz-note'; p.textContent = 'Sin ventas comparables para estos filtros.'; el.append(p); return; }
+    const rowH = 22, W = Math.max(280, el.clientWidth), H = a.length * rowH + 30;
+    el.style.minHeight = H + 'px';
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const t = svg.append('text').style('font-size', 'var(--cds-font-size-caption)'); let ml = 0;
+    a.forEach((d) => { t.text(d.e); ml = Math.max(ml, t.node().getComputedTextLength()); }); t.remove(); ml = Math.min(ml + 12, W * 0.35);
+    const fmt = key === 'dif' ? d3.format('+.0%') : (v) => d3.format('.0f')(v) + ' ¥/kg';
+    const lo = d3.min(a, (d) => d[key]), hi = d3.max(a, (d) => d[key]);
+    const x = d3.scaleLinear(key === 'dif' ? [Math.min(0, lo), Math.max(0, hi)] : [0, hi], [ml, W - 90]).nice();
+    const y = (i) => 10 + i * rowH;
+    svg.append('g').selectAll('line').data(x.ticks(5)).join('line').attr('x1', x).attr('x2', x).attr('y1', 4).attr('y2', H - 20).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').attr('transform', `translate(0,${H - 20})`).call(d3.axisBottom(x).ticks(5).tickFormat(key === 'dif' ? d3.format('+.0%') : d3.format('.0f')).tickSize(0).tickPadding(6))
+      .call((g) => { g.select('.domain').remove(); g.selectAll('text').style('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)'); });
+    if (key === 'dif') svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 4).attr('y2', H - 20).style('stroke', 'var(--cds-chart-axis)');
+    const col = (d) => d.own ? dash.colors[0] : 'var(--cds-chart-muted)';
+    const g = svg.append('g').selectAll('g').data(a).join('g');
+    g.append('text').attr('x', ml - 8).attr('y', (d, i) => y(i) + rowH / 2 - 3).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', 'var(--cds-font-size-caption)')
+      .style('fill', (d) => d.own ? 'var(--color-fg)' : 'var(--color-fg-muted)').style('font-weight', (d) => d.own ? 600 : null).text((d) => d.e);
+    const x0 = x(0);
+    g.append('rect').attr('x', (d) => Math.min(x0, x(d[key]))).attr('width', (d) => Math.max(1, Math.abs(x(d[key]) - x0))).attr('y', (d, i) => y(i)).attr('height', rowH - 8).attr('rx', 3).style('fill', col);
+    g.append('text').attr('x', (d) => Math.max(x0, x(d[key])) + 6).attr('y', (d, i) => y(i) + rowH / 2 - 3).attr('dy', '0.35em').style('font-size', 'var(--cds-font-size-caption)')
+      .style('fill', 'var(--color-fg-muted)').text((d) => `${fmt(d[key])} · ${d.n}`);
+    const tip = CZ.tip(el);
+    g.append('rect').attr('x', 0).attr('width', W).attr('y', (d, i) => y(i) - 2).attr('height', rowH).attr('fill', 'transparent')
+      .on('pointermove', (ev, d) => {
+        CZ.tipLines(tip, d.e, [[col(d), `${d.dif != null ? d3.format('+.0%')(d.dif) + ' vs mercado · ' : ''}${d3.format('.0f')(d.kg)} ¥/kg promedio · ${d.n} ventas`],
+          ...d.det.map((r) => [null, `${CZ.fd(r.fecha)} ${r.mercado} ${r.flete === 'Marítimo' ? '(mar.) ' : ''}${r.marca} ${r.variedad} ${r.calibre} ${r.formato.replace('x', '×')}: ${d3.format('.0f')(r.kg)} ¥/kg${r.mercado_kg ? ' vs ' + d3.format('.0f')(r.mercado_kg) : ''}`]),
+          ...(d.n > 6 ? [[null, `… y ${d.n - 6} ventas más`]] : [])]);
+        CZ.place(el, tip, ev);
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+})();
+</script>
+</body>
+</html>

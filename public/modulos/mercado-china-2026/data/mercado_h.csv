@@ -1,0 +1,24 @@
+fecha,mercado,stock_total_p,llegadas_p,movido_pct,calidad,sentimiento,nota
+2026-10-30,SH,,35,0.4,,Débil,Mayormente Santina con algo de Royal Dawn. Secundarios del norte toman en consignación; canales con pedidos chicos. Apertura bajó 100–150 ¥; precio real ~100 ¥ bajo el pedido.
+2026-10-31,SH,,42.5,0.5,,Bajista,"Santina principal, luego Royal Dawn y Black Rock. Precios bajan vs día anterior; secundarios del norte toman poco y en consignación."
+2026-10-31,GZ,,18,0.6,,Débil,"18p nuevos y 22p retirados. Poco tráfico; compran canales, prefieren 2JD y 3JD; calibres chicos lentos."
+2026-11-01,SH,,24,0.4,,Débil,"Poco tráfico, mayormente secundarios en consignación, movimiento lento."
+2026-11-01,GZ,,5,0.4,,Débil,"Black Rock con buena firmeza, 2p en consignación. Sólo algunos canales con reórdenes chicas."
+2026-11-02,SH,,62.5,,,Normal,"Mayormente Santina; poco Royal Dawn, Glen Red y Sweet Aryana. Mayoristas toman en consignación; canales priorizan su stock."
+2026-11-02,GZ,,39,0.2,Aceptable,Bajista,Precios cayendo rápido con stock alto. Secundarios cautelosos; canales reponen sólo contra demanda.
+2026-11-03,SH,,69.5,0.4,,Estabilizando,Mayormente Santina y Sweet Aryana. Canales empiezan a stockearse; secundarios del norte en consignación. 5kg y 2x2.5kg casi al mismo precio por calidad floja del 2x2.5.
+2026-11-03,GZ,100,43,0.3,,Sensible,Firmeza sensible. Canales toman sobre todo 2JD; a estos precios los secundarios empezaron a comprar.
+2026-11-04,SH,,127.5,,,,"Llegaron 127.5p, el mayor volumen de la semana. Reporte sólo por lote (sin importador ni % global); la suma de lotes da ~73% movido. Sweet Aryana Agrovic y Loica con fruta blanda; varios lotes con precio por definir."
+2026-11-04,GZ,,27,,,,"Reporte sólo por lote, sin % global; la suma de lotes da ~49% movido. GLOBAL AG movió 15p de 46p."
+2026-11-05,SH,,29,0.7,Aceptable,Mejorando,"Mayormente Santina. Oferta limitada, reposición continua de canales y llegada de cereza amarilla mejoran el sentimiento."
+2026-11-05,GZ,80,31,0.7,Media,Estable,"Canales compran para cumplir pedidos, movimiento decente. Precios estables; fruta premium al alza."
+2026-11-06,SH,,55,0.8,Buena (premium),Estable,"Mayormente Santina, más algo de Rainier y Royal Rainier. Premium se mueve rápido, sobre todo a canales. Fruta de buena calidad sube vs ayer; stock viejo o calidad media se mantiene. ~80% de lo nuevo vendido."
+2026-11-06,GZ,,51,0.7,Mejorando,Firme,"Llegaron 51p aéreos, 9p liberados en el mercado temprano. Mejora la calidad de Santina. Santina premium 2x2.5kg sube 50-60 ¥ vs ayer; 2.5kg sube 30 ¥. Compran canales y secundarios, algo e-commerce."
+2026-11-08,SH,,89,0.75,,Bueno,"Llegaron 89p. Buen ánimo de compra, precios estables. 4J y cereza amarilla más lentos. Movido ~70-80%, parte en consignación; varios lotes vendidos sin precio confirmado."
+2026-11-08,GZ,,8,,,Estable,"Llegaron 8p y se liberaron 10p de stock en el mercado temprano. 2J/3J se movieron mejor; precios estables, movimiento moderado (sin % en el reporte)."
+2026-11-09,SH,,47,0.75,Aceptable,Estable,"Mayormente Santina. Canales toman la buena fruta, algunos secundarios con pedidos. Rainier y calibres grandes lentos; Rainier bajando, resto estable."
+2026-11-09,GZ,,14,0.8,,Estable,Volumen limitado; la fruta top se la llevan los canales de inmediato. Precios estables; stock de menor calidad más barato.
+2026-11-10,SH,,67,0.85,,Bueno,Mayormente Santina. Canales reponiendo; secundarios y e-commerce toman fruta buena. Cereza roja/oscura rápida; blanca (Rainier) mayormente en consignación.
+2026-11-10,GZ,,12,0.8,,Bueno,Stock de mercado bajo y demanda de canales relativamente fuerte; secundarios compran poco.
+2026-11-09,GBD,26.3,15.3,0.42,,Lento,"Gaobeidian: llegaron ~15.3p, se movieron ~6.4p (42%); inventario 26.3p. Calibres 4JD y Fruit Star (blanda, daño mecánico) sin movimiento."
+2026-11-10,GBD,,,,,A canal,Gaobeidian: reporte sólo por lote; la mayoría fue a canal. C&L 4JD sin movimiento.

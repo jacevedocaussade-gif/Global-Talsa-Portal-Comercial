@@ -1,0 +1,168 @@
+lote_id,fecha,mercado,llegada,importador,marca,variedad,caja_kg,pallets_nuevos,pallets_viejos,pallets_total,pallets_movidos,pallets_restantes,estado,precios
+2026-10-30-SH-02,2026-10-30,SH,Nuevo,Aize 爱泽,LUCKY / SFG,Santina,5kg / 2x2.5kg,11,,11,8,3,Movido 8p (precio pedido),JD 600 · 2JD 800 · 3JD 1000 · 2JD 1000
+2026-10-30-SH-03,2026-10-30,SH,Nuevo,Junli 均礼,RED DREAMS / SFG,Royal Dawn / Santina,5kg / 2x2.5kg,7,,7,6,1,Movido 6p (precio pedido),J 600 · 2JD 1000 · 3JD 1200
+2026-10-31-SH-02,2026-10-31,SH,Nuevo,Jinguo-Pengsheng & Junli 金果-鹏升&均礼,DOLE,Santina,2.5kg,5,,5,3.5,1.5,Movido 3.5p,2JD 350 · 3JD 450
+2026-10-31-SH-03,2026-10-31,SH,Nuevo,Junli 均礼,RED DREAMS / SFG / LUCKY,Royal Dawn / Santina,5kg / 2x2.5kg,14,,14,,,Royal Dawn vendido; SFG y Lucky 2p c/u; parte consig.,JD 450 · 2JD 600 · 2JD 800 · 3JD 1000 · 2JD 750 · 3JD 950
+2026-10-31-SH-04,2026-10-31,SH,Nuevo,Joy Wing Mau 鑫荣懋,LUCKY LION / NIMBA,,,7.5,,7.5,,,2p en consignación,
+2026-10-31-SH-05,2026-10-31,SH,Nuevo,Xiangqi 祥启,TUNICHE,Black Rock,2kg,5,,5,,,1p en consignación,JD 300 · 2JD 400 · 3JD 500
+2026-10-31-SH-06,2026-10-31,SH,Nuevo,Aize 爱泽,GARCES / LUCKY,Black Pearl / Santina,2x2.5kg / 5kg,4,,4,3,1,Movido 3p,2J 900 · 2JD 800
+2026-10-31-GZ-01,2026-10-31,GZ,Nuevo,Dongjin 东进,GLOBAL AG,Black Rock / Santina,2kg,11,12,23,6,17,Movido 6p; 1p consig.,2JD 400 · 2JD 370 · 3JD 470
+2026-10-31-GZ-02,2026-10-31,GZ,Nuevo,Jinguo 金果,GLOBAL AG / PREMIUM,Santina,2kg / 5kg,7,,7,4,3,Movido 4p,3JD 470 · 3JD 1000
+2026-11-01-SH-02,2026-11-01,SH,Nuevo,Xiancheng 鲜澄,DDC,Santina,2.5kg,4,,4,,,Movidas pocas cajas,JD 250 · 2JD 350 · 3JD 430
+2026-11-01-SH-03,2026-11-01,SH,Nuevo,Aize 爱泽,GLOBAL AG,Santina,2kg,10,,10,2,8,Movido 2p (precio pedido),JD 250 · 2JD 350
+2026-11-01-GZ-02,2026-11-01,GZ,Nuevo,Yuechi-Awang 悦持-阿旺,TUNICHE,Black Rock,2kg,5,,5,,,2p en consignación,J 260 · JD 280
+2026-11-02-SH-02,2026-11-02,SH,Nuevo,Junli 均礼,RED DREAMS / LUCKY,Meda Rex / Royal Dawn / Sweet Aryana / Santina,5kg,19,,19,13,6,Movido 13p; parte consig.,JD 450 · 2J 550 · 3JD · JD 450 · 2JD 550 · 3JD 650 · 2JD 550 · 3JD 650
+2026-11-02-SH-03,2026-11-02,SH,Nuevo,Aize 爱泽,LUCKY / RED DREAMS / SFG,Santina / Glen Red,5kg / 2x2.5kg,14,,14,10,4,Movido 10p; parte consig.,JD 450 · 2JD 550 · 3JD 650 · 2JD 500 · 4JD 750
+2026-11-02-SH-04,2026-11-02,SH,Nuevo,Joy Wing Mau 鑫荣懋,C&L,Royal Dawn,2x2.5kg,2,,2,2,0,Vendido; parte consig.,2JD 400 · 3JD 500
+2026-11-02-SH-05,2026-11-02,SH,Nuevo,Guolin 果林,我爱加拿大,Santina,2x2.5kg,2.5,,2.5,1.5,1,Movido 1.5p,2JD · 3JD · 4JD
+2026-11-02-GZ-02,2026-11-02,GZ,Nuevo,Jinguo 金果,LUCKY,Sweet Aryana,5kg,5,,5,2.5,2.5,Quedan 2.5p,3JD 700
+2026-11-02-GZ-03,2026-11-02,GZ,Nuevo,Awang 阿旺,TUNICHE,Black Rock,2kg,20,,20,3,17,Movido 3p; parte consig.,JD 200 · 2JD 300
+2026-11-02-GZ-04,2026-11-02,GZ,Nuevo,Dongjin 东进,GLOBAL AG,,,6,,6,0,6,Sin movimiento,
+2026-11-02-GZ-05,2026-11-02,GZ,Nuevo,Yiguofeng 益果丰,HAPPY DRAGON,,,2,,2,0,2,Sin movimiento,
+2026-11-02-GZ-06,2026-11-02,GZ,Antiguo,Dongjin 东进,GLOBAL AG / COLCHAGUA,Santina,2kg,,,,3,,Movido 3p; parte consig. Reporte mezcla Santina y Black Rock sin separar precios; precios asignados a Santina,2JD 210-230 · 3JD 260
+2026-11-02-GZ-07,2026-11-02,GZ,Antiguo,Zhouhua 周华,DDC,Santina,2.5kg,,,,0,,Sin movimiento,2JD
+2026-11-02-GZ-08,2026-11-02,GZ,Antiguo,Jinguo 金果,GLOBAL AG / COLCHAGUA,,,,,,,,1p en consignación,
+2026-11-02-GZ-09,2026-11-02,GZ,Antiguo,Awang 阿旺,GLOBAL AG,Santina,2x2.5kg,,,,,0,"Consignación, liquidado",JD consig.
+2026-11-03-SH-02,2026-11-03,SH,Nuevo,JVY,FRESH CHERRY (C&L),Sweet Aryana,2x2.5kg,5,,5,1,4,Movido 1p,2JD · 3JD 550
+2026-11-03-SH-03,2026-11-03,SH,Nuevo,Qupai,CL,Royal Dawn,2x2.5kg,2.5,,2.5,1.5,1,Queda 1p,3JD · 4JD
+2026-11-03-SH-04,2026-11-03,SH,Nuevo,Junli 均礼,RED DREAMS / GARCES,Meda Rex / Black Pearl,5kg / 2kg,5,,5,,,Garces Black Pearl vendido,3JD 550 · JD 220 · 2JD 280 · 3JD 360
+2026-11-03-SH-05,2026-11-03,SH,Nuevo,IVCSUN,LUCKY,Sweet Aryana / Royal Dawn,5kg,9,,9,,,Royal Dawn vendido,2J 450 · 3J 550 · 4J · JD 350 · 2JD 450
+2026-11-03-SH-06,2026-11-03,SH,Nuevo,IVCSUN,GLOBAL AG,Santina,2kg,10,,10,3,7,"Movido 3p (marca reportada ""GLOBAL TALSA"")",2JD 180-220 · 3JD 220-250
+2026-11-03-SH-07,2026-11-03,SH,Nuevo,Junli 均礼,LUCKY,Santina / Sweet Aryana,5kg,10,,10,10,0,Vendido,JD 350 · 2JD 450
+2026-11-03-SH-08,2026-11-03,SH,Nuevo,Xiangqi 祥启,TUNICHE,Black Rock,2kg,5,,5,2,3,Movido 2p,2JD 240 · 3JD 270
+2026-11-03-SH-09,2026-11-03,SH,Nuevo,Junjie,翠鸟 (Kingfisher),Sweet Aryana,2.5kg,4,,4,2,2,Movido 2p,2J 225 · 3J 275
+2026-11-03-SH-10,2026-11-03,SH,Nuevo,Tongliang,TUTIFRUIT,Nimba / Royal Dawn,2.5kg,2,,2,1.5,0.5,Movido 1.5p; consig.,3J · 4J · 2JD · 3JD
+2026-11-03-SH-11,2026-11-03,SH,Nuevo,JVY,C&L,Santina,2.5kg,5,,5,3,2,Quedan 2p; consig. (precio pedido),2JD · 3JD 330 · 4JD 380
+2026-11-03-GZ-01,2026-11-03,GZ,Nuevo,Jinguo (Kingo) 金果,LUCKY / RED DREAMS,Sweet Aryana / Santina / Royal Dawn,5kg,5,,5,2,3,Movido 2p; Santina 4JD consig.,JD 360 · 4JD consig. · 3JD 500
+2026-11-03-GZ-02,2026-11-03,GZ,Nuevo,Jinguo (Kingo) 金果,ALMAHUE,Santina,2x2.5kg,5,,5,4,1,Queda 1p,2JD 500 · 3JD 600
+2026-11-03-GZ-03,2026-11-03,GZ,Nuevo,Hui,ALMAHUE,Santina,2x2.5kg,5,,5,1,4,Movido 1p,2JD 500 · 3JD 600
+2026-11-03-GZ-04,2026-11-03,GZ,Nuevo,JVY,PROVEX,Santina,2.5kg,2,,2,1,1,Movido 1p,XL 150 · 3JD 280
+2026-11-03-GZ-05,2026-11-03,GZ,Nuevo,Dongjin 东进,GLOBAL AG,Santina,2kg,18,,18,3,15,Movido 3p,2JD 180 · 3JD 220-240
+2026-11-04-SH-01,2026-11-04,SH,Nuevo,(no indicado),(sin marca),Santina,2.5kg,8,,8,8,0,Vendido (prácticamente),2JD 225 · 3JD 275
+2026-11-04-SH-02,2026-11-04,SH,Nuevo,(no indicado),PRIZE,Santina,2.5kg,3,,3,3,0,Vendido a canal,2JD 225 · 3J 275
+2026-11-04-SH-03,2026-11-04,SH,Nuevo,(no indicado),C&L,Santina,2x2.5kg,4,,4,4,0,Vendido,JD 350 · 2JD 450
+2026-11-04-SH-04,2026-11-04,SH,Nuevo,(no indicado),DELIGHT,Santina,2x2.5kg,2,,2,1,1,Movido 1p; 1p precio por definir,2JD 500
+2026-11-04-SH-05,2026-11-04,SH,Nuevo,(no indicado),DELIGHT,Santina,2x2.5kg,2,,2,2,0,Vendido,2JD 500
+2026-11-04-SH-06,2026-11-04,SH,Nuevo,(no indicado),SFG / LUCKY,Santina / Black Pearl / Glen Red,2x2.5kg / 5kg,9,,9,9,0,Vendido,2JD 500 · 3J · JD 450 · 2J · 3JD
+2026-11-04-SH-07,2026-11-04,SH,Nuevo,(no indicado),FRESH CHERRY (C&L),Sweet Aryana,2x2.5kg,5,,5,4,1,Movido 4p,2JD 450 · 3JD 520
+2026-11-04-SH-08,2026-11-04,SH,Nuevo,(no indicado),FRESH CHERRY (C&L),Sweet Aryana,2x2.5kg,5,,5,3,2,Movido 3p,2JD · 3JD 520 · 4JD
+2026-11-04-SH-09,2026-11-04,SH,Nuevo,(no indicado),ALMAHUE,Santina,2x2.5kg,5,,5,5,0,Vendido,2JD 450 · 3JD 550
+2026-11-04-SH-10,2026-11-04,SH,Nuevo,(no indicado),FRUIT STAR,Santina,2x2.5kg,4,,4,4,0,Vendido (prácticamente),2J 450 · 3JD 550 · 4JD 650
+2026-11-04-SH-11,2026-11-04,SH,Nuevo,(no indicado),FRUIT STAR,Santina,2x2.5kg,4,,4,3,1,Movido 3p; mayoría precio por definir,2J 450 · 2JD · 3JD
+2026-11-04-SH-12,2026-11-04,SH,Nuevo,(no indicado),AGROVIC,Sweet Aryana,2.5kg,5,,5,2,3,Vendido 2p; fruta blanda,JD · 2J · 2JD 170 · 3JD 200
+2026-11-04-SH-13,2026-11-04,SH,Nuevo,(no indicado),AGROVIC,Sweet Aryana,2.5kg,5,,5,3,2,Vendido 3p; fruta blanda,J · JD · 2JD 170 · 3JD 200
+2026-11-04-SH-14,2026-11-04,SH,Nuevo,(no indicado),C&L,Santina,2.5kg,4,,4,4,0,Vendido,3JD 280-290
+2026-11-04-SH-15,2026-11-04,SH,Nuevo,(no indicado),C&L FRESH CHERRIES,Sweet Aryana,2x2.5kg,7,,7,6.5,0.5,Queda 0.5p,2JD 450 · 3JD 520
+2026-11-04-SH-16,2026-11-04,SH,Nuevo,(no indicado),FRESH CHERRY (C&L),Sweet Aryana,2x2.5kg,9,,9,5,4,Vendido 5p,2JD · 3JD
+2026-11-04-SH-17,2026-11-04,SH,Nuevo,(no indicado),DDC / OX,Santina / Royal Dawn,2.5kg,5,,5,2,3,Movido 2p; mayoría precio por definir,2JD 230 · 3JD 280 · 2JD · 3J · 3JD · 4J · 4JD
+2026-11-04-SH-18,2026-11-04,SH,Nuevo,(no indicado),ALMAHUE,Santina,2x2.5kg,5,,5,5,0,Vendido,2JD 450 · 3JD 550
+2026-11-04-SH-19,2026-11-04,SH,Nuevo,(no indicado),C&L,Sweet Aryana / Santina,2x2.5kg,5,,5,3,2,Movido 3p,2J 400 · 3J 500 · 2JD 400 · 2J 450 · 3J 550
+2026-11-04-SH-20,2026-11-04,SH,Nuevo,(no indicado),LOICA,Sweet Aryana,2.5kg,5,,5,2,3,Vendido 2p; fruta blanda,2JD · 3JD · 4J · 4JD
+2026-11-04-SH-21,2026-11-04,SH,Nuevo,(no indicado),MISS O & FRUEX,Santina,2.5kg,1.5,,1.5,,,Vendidas 60 cajas,3J · 3JD
+2026-11-04-SH-22,2026-11-04,SH,Nuevo,(no indicado),TUNICHE,Black Rock,2.5kg,6,,6,0,6,Sin movimiento,2JD 300-320
+2026-11-04-SH-23,2026-11-04,SH,Nuevo,(no indicado),DDC / OX,Santina / Royal Dawn,2.5kg,5,,5,3,2,Vendido 3p,2JD 230 · 3JD 280 · 4JD · 3JD
+2026-11-04-SH-24,2026-11-04,SH,Nuevo,(no indicado),SAN JOSE,Santina,2x2.5kg,9,,9,9,0,Vendido; mayoría precio por definir,JD 400 · 2J · 2JD · 3J · 3JD · 4JD
+2026-11-04-SH-25,2026-11-04,SH,Nuevo,(no indicado),ALMAHUE,Santina,2x2.5kg,5,,5,2,3,Movido 2p; precio por definir,2JD · 3JD · 4JD
+2026-11-04-GZ-01,2026-11-04,GZ,Nuevo,(no indicado),DDC,Santina,2.5kg,5,,5,4,1,Queda 1p; parte uso propio,2JD 220
+2026-11-04-GZ-02,2026-11-04,GZ,Nuevo,(no indicado),PROVEX,Santina,2.5kg,2,,2,2,0,Vendido,2JD 230 · 3JD 270
+2026-11-04-GZ-03,2026-11-04,GZ,Nuevo,(no indicado),GLOBAL AG,Santina,2kg,15,31,46,15,31,Movido 15p,2JD 200 · 3JD 240
+2026-11-04-GZ-04,2026-11-04,GZ,Nuevo,(no indicado),TUNICHE,Black Rock,2.5kg,5,25,30,20,10,Movido 20p; parte vendido,2JD 250-280 · 3JD 300-330
+2026-11-05-SH-02,2026-11-05,SH,Nuevo,Xianfeng-Pengsheng & Guoji 鲜丰-鹏升&果季,KARINS 麒麟子,Santina,2x2.5kg,14,,14,13.5,0.5,Quedan 0.5p,JD 350 · 2JD 450 · 3JD 550 · 4JD 650
+2026-11-05-SH-03,2026-11-05,SH,Nuevo,Xiangguo 祥果,ALMAHUE ROJO,Santina,2x2.5kg,5,,5,5,0,Vendido,2JD 450 · 3JD 550
+2026-11-05-SH-04,2026-11-05,SH,Nuevo,Joy Wing Mau-Yanguo 鑫荣懋-焱果,PROVEX,Santina,2.5kg,5,,5,5,0,Vendido,JD 180 · 2JD 235 · 3JD 280
+2026-11-05-GZ-01,2026-11-05,GZ,Nuevo,Awang 阿旺,TUNICHE,Black Rock,2kg,10,10,20,13,7,Movido 13p,JD 190 · 2JD 250-280
+2026-11-05-GZ-02,2026-11-05,GZ,Nuevo,Dongjin 东进,GLOBAL AG,Santina,2kg,6,31,37,7,30,Movido 7p,3JD 250-260
+2026-11-05-GZ-03,2026-11-05,GZ,Nuevo,Zhouhua 周华,DDC,Santina,2.5kg,5,,5,5,0,Vendido,3JD 260
+2026-11-05-GZ-04,2026-11-05,GZ,Nuevo,Jinguo 金果,ALMAHUE TRADITIONAL,Santina,2x2.5kg,5,,5,5,0,Vendido,2JD 500 · 3JD 600
+2026-11-05-GZ-05,2026-11-05,GZ,Nuevo,Joy Wing Mau 鑫荣懋,DDC,Santina,2.5kg,5,,5,5,0,Vendido,2JD 250
+2026-11-05-GZ-06,2026-11-05,GZ,Antiguo,Jinguo 金果,LUCKY,Sweet Aryana / Santina,5kg,,1,1,1,0,Vendido (consig.),3JD consig. · 3JD consig.
+2026-11-05-GZ-07,2026-11-05,GZ,Antiguo,Joy Wing Mau 鑫荣懋,DDC,Santina,2.5kg,,1,1,,,Pocas cajas movidas,JD 180
+2026-11-05-GZ-08,2026-11-05,GZ,Antiguo,Joy Wing Mau 鑫荣懋,PROVEX,Santina,2.5kg,,0.5,0.5,0.5,0,Vendido,JD 170-180
+2026-11-05-GZ-09,2026-11-05,GZ,Antiguo,Yiguofeng 益果丰,HAPPY DRAGON,Royal Tioga,2.5kg,,2,2,1.5,0.5,Quedan 0.5p,2J 130 · 4JD consig.
+2026-11-06-SH-02,2026-11-06,SH,Nuevo,Aize 爱泽,GARCES,Royal Rainier,2x2.2kg,5,,5,4.5,0.5,Quedan 0.5p,JD 2000 · 2JD 2500-2600
+2026-11-06-SH-03,2026-11-06,SH,Nuevo,Aize 爱泽,SFG,Santina,2x2.5kg,4,,4,3,1,Queda 1p,2JD 580
+2026-11-06-SH-04,2026-11-06,SH,Nuevo,Joy Wing Mau-Miaojie 鑫荣懋-淼杰,LUCKY LION,Royal Dawn,2.5kg,4,,4,4,0,Vendido,XL 140 · JD 190 · 2JD 240 · 3JD 290
+2026-11-06-SH-05,2026-11-06,SH,Nuevo,Pengsheng 鹏升,PRIZE,Santina,2.5kg,4,,4,4,0,Vendido,2JD 275 · 3JD 330
+2026-11-06-SH-06,2026-11-06,SH,Nuevo,Jinguo 金果,PRIZE,Santina,2.5kg,4,,4,4,0,Vendido,2J · 2JD · 3JD
+2026-11-06-SH-07,2026-11-06,SH,Nuevo,Qupai 曲牌,FRESH CHERRY (C&L),Sweet Aryana,2x2.5kg,5,,5,5,0,Vendido,JD 400 · 2JD 480 · 3JD 580
+2026-11-06-SH-08,2026-11-06,SH,Nuevo,Junli 均礼,GARCES,Royal Rainier,2x2.2kg,5,,5,3,2,Movido 3p (caja asumida 2x2.2kg),J 2000 · 2J 2500-2600 · 3J 3000
+2026-11-06-SH-09,2026-11-06,SH,Nuevo,Xiangqi 祥启,TUNICHE,Black Rock,2kg,1,,1,1,0,Vendido,2JD 290
+2026-11-06-SH-10,2026-11-06,SH,Nuevo,Chenyuxin 辰与心,ALMAHUE ROJO,Santina,2x2.5kg,5,,5,5,0,Vendido,2JD 500 · 3JD 600
+2026-11-06-GZ-02,2026-11-06,GZ,Nuevo,Awang 阿旺,TUNICHE,Black Rock,2kg / 2.5kg,25,7,32,15,17,Movido 15p,2JD 290 · 2JD 360-370
+2026-11-06-GZ-03,2026-11-06,GZ,Nuevo,Jinguo 金果,SAN FRANCISCO,Santina,5kg,5,,5,5,0,Vendido,2JD 600 · 3JD 700
+2026-11-06-GZ-04,2026-11-06,GZ,Nuevo,Zhongxin 中新,PROVEX,Santina,2.5kg,2,,2,2,0,Vendido,2JD 220 · 3JD 270
+2026-11-06-GZ-05,2026-11-06,GZ,Nuevo,Foshan Hui 佛山辉,ALMAHUE,Santina,2x2.5kg,9,,9,9,0,Vendido,2JD 620 · 3JD 720
+2026-11-06-GZ-06,2026-11-06,GZ,Nuevo,Xiaomei 小妹,PROVEX,Santina,2.5kg,2,,2,2,0,Vendido,2JD 285 · 3JD 335
+2026-11-06-GZ-07,2026-11-06,GZ,Nuevo,Zhongxin 中新,PROVEX,Santina,2.5kg,2,,2,2,0,Vendido,2JD 285 · 3JD 335
+2026-11-06-GZ-08,2026-11-06,GZ,Nuevo,Awang 阿旺,EL CISNE,Santina,2.5kg,5,,5,4,1,Queda 1p,2JD 300 · 3JD 350
+2026-11-08-GZ-01,2026-11-08,GZ,Nuevo,Xsur,XSUR GOLD,Pacific Red,2x2.5kg,5,,5,4,1,Movido 4p,2JD 600 · 3JD 700
+2026-11-08-GZ-02,2026-11-08,GZ,Nuevo,(otros),PROVEX,Santina,2.5kg,3,,3,2.5,0.5,Movido 2.5p,2JD 300 · 3JD 350
+2026-11-08-GZ-03,2026-11-08,GZ,Antiguo,(no indicado),TUNICHE,Black Rock,2.5kg / 2kg,,,,4,,Movido 4p,2JD 350-370 · JD 190-200
+2026-11-08-GZ-04,2026-11-08,GZ,Antiguo,(no indicado),AGROVIC,Sweet Aryana,2.5kg,,,,3,,Movido 3p,2JD 210
+2026-11-08-GZ-05,2026-11-08,GZ,Antiguo,(no indicado),GLOBAL AG,Santina,2kg,,,,2,,Movido 2p,3JD 265
+2026-11-08-SH-01,2026-11-08,SH,Nuevo,Dolecl,FRUIT STAR,,,11,,11,11,0,Vendido sin precio confirmado; parte consig.,
+2026-11-08-SH-02,2026-11-08,SH,Nuevo,Rqft,ROQUEFORT,,,2,,2,2,0,Vendido sin precio confirmado,
+2026-11-08-SH-03,2026-11-08,SH,Nuevo,Ahm,ALMAHUE PREMIUM / ALM TRADICIONAL,Santina,2x2.5kg,15,,15,14,1,Movido 14p,2JD 650 · 3JD 750 · 2JD 600 · 3JD 700
+2026-11-08-SH-04,2026-11-08,SH,Nuevo,Sfg,LUCKY / SAN FRANCISCO / GARCES,Santina,5kg / 2x2.5kg / 2kg,28,,28,21,7,Movido 21p; parte consig.,3JD 720 · 2JD 620 · 3JD 720 · 2JD 310 · 3JD 360
+2026-11-08-SH-05,2026-11-08,SH,Nuevo,Cyl,FRESH CHERRIES,Royal Dawn,2x2.5kg,15,,15,13,2,Movido 13p en consig. (precio pedido),2JD 500 · 3JD 600
+2026-11-08-SH-06,2026-11-08,SH,Nuevo,Camposol,CAMPOSOL,Santina,2.5kg,5,,5,5,0,Vendido; parte sin precio confirmado,2JD 300 · 3JD 350
+2026-11-08-SH-07,2026-11-08,SH,Nuevo,Ddc,DDC,,,5,,5,2,3,Movido 2p,
+2026-11-08-SH-08,2026-11-08,SH,Nuevo,(otros),ESPERANZA,,,5,,5,3,2,Movido 3p,
+2026-11-08-SH-09,2026-11-08,SH,Nuevo,(otros),PROVEX,Santina,2.5kg,3,,3,2.5,0.5,Movido 2.5p,XL 200 · JD 240-250
+2026-11-09-SH-02,2026-11-09,SH,Nuevo,(no indicado),PAVO REAL,Santina,5kg,5,,5,3,2,Movido 3p; parte vendido,2JD 560 · 3JD 650 · 4JD 700
+2026-11-09-SH-03,2026-11-09,SH,Nuevo,(no indicado),SAN FRANCISCO / GARCES RAINIER,Santina / Rainier,2x2.5kg / 2x2.2kg,9,,9,8,1,Vendido 8p,2JD · 3JD · 2JD · 3JD
+2026-11-09-SH-04,2026-11-09,SH,Nuevo,Yuhua 御华,GARCES RAINIER,Royal Rainier,2x2.2kg,2,,2,1,1,Queda 1p,2JD 1600-1700
+2026-11-09-SH-05,2026-11-09,SH,Nuevo,Junli 均礼,GARCES RAINIER,Royal Rainier,2x2.2kg,6,,6,5,1,Movido 5p,2JD 1600 · 3JD 2000
+2026-11-09-SH-06,2026-11-09,SH,Nuevo,(no indicado),(sin marca),Santina,2.5kg,6,,6,5.5,0.5,Queda 0.5p,2JD 320
+2026-11-09-SH-07,2026-11-09,SH,Nuevo,Aize 爱泽,GARCES,Santina,2kg,3,,3,3,0,Vendido,2JD 310 · 3JD 360
+2026-11-09-SH-08,2026-11-09,SH,Nuevo,Jinguo 金果,DOLE,Santina,2.5kg,3,,3,3,0,Vendido,3J · 3JD 360 · 4J · 4JD 400
+2026-11-09-SH-09,2026-11-09,SH,Nuevo,Aize 爱泽,SFG / LUCKY,Santina,2x2.5kg / 5kg,6,,6,6,0,Vendido (precio pedido),4JD 800 · 4JD 750
+2026-11-09-SH-10,2026-11-09,SH,Nuevo,Guolin 果林,ALMAHUE ROJO,Santina,2x2.5kg,5,,5,,,Sin dato de movimiento,2JD 600 · 3JD 700
+2026-11-09-GZ-01,2026-11-09,GZ,Nuevo,(no indicado),NATURE SOUTH,Santina,2x2.5kg,5,,5,5,0,Vendido,3JD 650
+2026-11-09-GZ-02,2026-11-09,GZ,Nuevo,Jinguo 金果,CERASUS,Meda Rex,2x2.5kg,6,,6,6,0,Vendido,2JD 620 · 3JD 720
+2026-11-09-GZ-03,2026-11-09,GZ,Nuevo,Dongjin 东进,GLOBAL AG,Santina,2kg,4,12,16,2,14,Movido 1p + vendido 1p,4JD 250
+2026-11-09-GZ-04,2026-11-09,GZ,Antiguo,(no indicado),XSUR GOLD,Pacific Red,2x2.5kg,,1,1,1,0,Vendido,JD 420
+2026-11-09-GZ-05,2026-11-09,GZ,Antiguo,(no indicado),FORTUNE,Sweet Aryana,2.5kg,,1,1,1,0,Vendido,4JD 340-350
+2026-11-09-GZ-06,2026-11-09,GZ,Antiguo,(no indicado),TUNICHE,Black Rock,2kg,,2,2,2,0,Vendido,2JD 250
+2026-11-09-GZ-07,2026-11-09,GZ,Antiguo,(no indicado),PROVEX,Santina,2.5kg,,0.5,0.5,0.5,0,Vendido,4JD 360
+2026-11-09-GBD-01,2026-11-09,GBD,Nuevo,(no indicado),GLOBAL AG,Santina,2kg,2,,2,0.5,1.5,Movido 0.5p,4JD 250
+2026-11-09-GBD-02,2026-11-09,GBD,Nuevo,(no indicado),SFG,Santina,2x2.5kg,1,,1,0.5,0.5,Movido 0.5p,3JD 700 · 4JD 800
+2026-11-09-GBD-03,2026-11-09,GBD,Nuevo,(no indicado),YELLOW DREAMS,Rainier,2x2.2kg,,,,,,40 cajas; parte movida,3J 2000
+2026-11-09-GBD-04,2026-11-09,GBD,Nuevo,(no indicado),DOLE,Sweet Aryana,2.5kg,1,,1,0.3,0.7,Movido 0.3p,3JD 300
+2026-11-09-GBD-05,2026-11-09,GBD,Nuevo,(no indicado),SFG,Santina,2x2.5kg,2,,2,1.3,0.7,Movido 1.3p,2J 620 · 4JD 780
+2026-11-09-GBD-06,2026-11-09,GBD,Nuevo,(no indicado),DDC,Santina,2.5kg,0.7,,0.7,0,0.7,Sin movimiento,4JD
+2026-11-09-GBD-07,2026-11-09,GBD,Nuevo,(no indicado),(sin marca),Santina,2kg,2,,2,1.2,0.8,Movido 1.2p,3JD 280
+2026-11-09-GBD-08,2026-11-09,GBD,Nuevo,(no indicado),C&L (submarca),Sweet Aryana,2x2.5kg,1,,1,0.8,0.2,Movido 0.8p,3JD 600
+2026-11-09-GBD-09,2026-11-09,GBD,Nuevo,(no indicado),C&L (submarca),Santina,2x2.5kg,1,,1,0,1,Sin movimiento,4JD
+2026-11-09-GBD-10,2026-11-09,GBD,Nuevo,(no indicado),FRUIT STAR,Santina,2x2.5kg,1,,1,0,1,Sin movimiento; fruta blanda y daño mecánico,4JD · 5JD
+2026-11-09-GBD-11,2026-11-09,GBD,Nuevo,(no indicado),DDC,Santina,2.5kg,1,,1,0.7,0.3,Movido 0.7p,3JD 250
+2026-11-09-GBD-12,2026-11-09,GBD,Nuevo,(no indicado),SFG,Santina,2x2.5kg,0.7,,0.7,0,0.7,Sin movimiento,4JD 830
+2026-11-09-GBD-13,2026-11-09,GBD,Nuevo,(no indicado),PROVEX,Santina,2.5kg,0.6,,0.6,0,0.6,Sin movimiento,XL 230
+2026-11-09-GBD-14,2026-11-09,GBD,Nuevo,(no indicado),CAMPOSOL,Santina,2.5kg,1,,1,1,0,Vendido,3JD 340
+2026-11-10-SH-02,2026-11-10,SH,Nuevo,Guoji 果继,FALCO FRUIT,Royal Dawn,2.5kg,3.5,,3.5,3,0.5,Queda 0.5p,3J 330 · 3JD 330 · 4J 350
+2026-11-10-SH-03,2026-11-10,SH,Nuevo,Yuhua 御华,NOBLE FRUIT,Santina,2.5kg,5,,5,5,0,Vendido,2JD 320 · 3JD 370
+2026-11-10-SH-04,2026-11-10,SH,Nuevo,(no indicado),NATURE SOUTH,Santina,2.5kg,5,,5,5,0,Vendido,2JD 300 · 3JD 350
+2026-11-10-SH-05,2026-11-10,SH,Nuevo,Qupai 曲牌,GRIN,Santina,2.5kg,5,,5,5,0,Vendido,2JD 330 · 3JD 380
+2026-11-10-SH-06,2026-11-10,SH,Nuevo,Aize 爱泽,GLOBAL AG,Black Rock,2kg,5,,5,4,1,Queda 1p,3JD 310 · 4JD 360
+2026-11-10-SH-07,2026-11-10,SH,Nuevo,Junli 均礼,GARCES,Santina,2kg,2,,2,2,0,Vendido,2JD 310 · 3JD 360
+2026-11-10-SH-08,2026-11-10,SH,Nuevo,Junli 均礼,YELLOW DREAMS,Royal Rainier,2x2.2kg,5,,5,5,0,Vendido; parte sin precio,2J 900-1000 · 3J 1100-1200
+2026-11-10-SH-09,2026-11-10,SH,Nuevo,Aize 爱泽,GARCES,Santina,2kg,3,,3,3,0,Vendido,2JD 310 · 3JD 360
+2026-11-10-SH-10,2026-11-10,SH,Nuevo,(no indicado),GARCES,Santina,2kg,3,,3,3,0,Vendido,2JD 310 · 3JD 360
+2026-11-10-SH-11,2026-11-10,SH,Nuevo,(no indicado),YELLOW DREAMS / GARCES RAINIER,Royal Rainier,2x2.2kg,6,,6,4,2,Quedan 2p,J 700 · 2J 900 · 3J 1100 · JD 800 · 2JD 1100 · 3JD 1300
+2026-11-10-SH-12,2026-11-10,SH,Nuevo,(no indicado),GARCES,Santina,2x2.5kg,4,,4,4,0,Vendido,2JD 750
+2026-11-10-SH-13,2026-11-10,SH,Nuevo,(no indicado),GARCES,Santina,2kg,3,,3,3,0,Vendido,2JD 310 · 3JD 360
+2026-11-10-SH-14,2026-11-10,SH,Nuevo,(no indicado),SAN FRANCISCO,,,1,,1,1,0,Vendido sin precio,
+2026-11-10-SH-15,2026-11-10,SH,Nuevo,Pengsheng 鹏升,ESPERANZA,Santina,2.5kg,4,,4,4,0,"Vendido; fruta blanda, parte consig.",2J · 3J · 4J
+2026-11-10-SH-16,2026-11-10,SH,Nuevo,Junli 均礼,C&L,Santina,4x1kg,1,,1,1,0,Vendido sin precio confirmado,4J 680-720
+2026-11-10-SH-17,2026-11-10,SH,Nuevo,Junli 均礼,BUTRON,Sweet Aryana,2.5kg,5,,5,5,0,Vendido; parte sin precio,2JD 300 · 3JD 350 · 4J 380
+2026-11-10-SH-18,2026-11-10,SH,Nuevo,Qupai 曲牌,AGROVIC,Santina,2.5kg,5,,5,5,0,Vendido,2JD 310 · 3JD 350-360
+2026-11-10-SH-19,2026-11-10,SH,Nuevo,Wonong 沃农,AGROVIC,Santina,2.5kg,5,,5,5,0,Vendido,2JD 310 · 3JD 350-360
+2026-11-10-SH-20,2026-11-10,SH,Nuevo,Aize 爱泽,SFC,Santina,2x2.5kg,1,,1,1,0,Vendido sin precio definido (precio pedido),4JD 800
+2026-11-10-GZ-01,2026-11-10,GZ,Nuevo,(no indicado),POLAR FISH,Sweet Aryana,2.5kg,5,,5,5,0,Vendido,2JD 330-340 · 3JD 380-390
+2026-11-10-GZ-02,2026-11-10,GZ,Nuevo,Jinguo 金果,GARCES / SAN FRANCISCO,Santina,2x2.5kg,4,,4,4,0,Vendido,2JD 750 · 2J 700
+2026-11-10-GZ-03,2026-11-10,GZ,Nuevo,Awang 阿旺,GLOBAL AG,Black Rock,2kg,3,,3,1.5,1.5,Quedan 1.5p,3JD 320-330 · 4JD 350-360
+2026-11-10-GZ-04,2026-11-10,GZ,Antiguo,Dongjin 东进,GLOBAL AG,Santina,2kg,,14,14,6,8,Movido 6p; parte vendido,4JD 240-250
+2026-11-10-GBD-01,2026-11-10,GBD,Nuevo,(no indicado),POLAR,Sweet Aryana,2.5kg,5,,5,5,0,A canal,2J · 2JD 310 · 3J · 3JD 350 · 4JD 400
+2026-11-10-GBD-02,2026-11-10,GBD,Nuevo,(no indicado),SFG / LUCKY,Santina,2x2.5kg / 5kg,4.5,,4.5,4.5,0,A canal,2JD 650 · 3JD 750 · 3J · 3JD
+2026-11-10-GBD-03,2026-11-10,GBD,Nuevo,(no indicado),C&L,Santina,2.5kg,1,,1,0,1,Sin movimiento,4JD 390
+2026-11-10-GBD-04,2026-11-10,GBD,Nuevo,(no indicado),(sin marca),Santina,2.5kg,1,,1,1,0,Vendido,2JD · 4JD
