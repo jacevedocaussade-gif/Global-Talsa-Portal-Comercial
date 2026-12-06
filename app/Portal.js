@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { GROUPS, ALL } from "@/lib/modules";
 
-export default function Portal({ user }) {
+export default function Portal() {
   const [cur, setCur] = useState(null);
   const [menu, setMenu] = useState(false);
   const frame = useRef(null);
@@ -48,10 +48,6 @@ export default function Portal({ user }) {
             </div>
           ))}
         </nav>
-        <div className="me">
-          <span>{user}</span>
-          <a href="/api/logout">Salir</a>
-        </div>
       </aside>
       <div className="scrim" onClick={() => setMenu(false)} />
 
