@@ -12,5 +12,5 @@ export async function middleware(req) {
 
 // Protege todo salvo la página de login, su API y los recursos internos de Next.
 export const config = {
-  matcher: ["/((?!login|api/login|_next/static|_next/image|favicon.ico|logo.svg).*)"],
+  matcher: ["/((?!login|api/login|_next/static|_next/image|favicon.ico|logo.svg|brand-mark.png|brand-word.png|brand-word-dark.png).*)"],
 };

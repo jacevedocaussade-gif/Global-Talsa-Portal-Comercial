@@ -4,21 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mercado China 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --font-anthropic-serif:Georgia,"Times New Roman",serif;
+  --coral:#EF7B52;--red:#D8363F;--crimson:#A61C34;--wine:#7E1238;
+  --font-anthropic-sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-anthropic-serif:"Jost","Futura","Century Gothic",system-ui,sans-serif;
   --cds-gap-xs:.25rem;--cds-gap-sm:.5rem;--cds-gap-md:1rem;--cds-gap-lg:1.5rem;
   --cds-pad-xs:.3rem;--cds-pad-sm:.55rem;--cds-pad-lg:1.25rem;
   --cds-font-size-title:1.7rem;--cds-font-size-heading:1.05rem;--cds-font-size-body:.95rem;--cds-font-size-caption:.8rem;
-  --cds-font-weight-medium:600;--cds-radius:8px;--cds-dur-slow:.3s;
-  --color-bg:#f7f6f3;--color-panel:#ffffff;--color-fg:#1f1d1a;--color-fg-muted:#6b665e;--color-border-line:#e5e1d8;
-  --color-bad:#d62d3a;--color-ok:#2e7d4f;
-  --cds-surface-popover:#ffffff;--cds-border:#ddd8cc;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.14);--cds-text-secondary:#4a463f;
-  --cds-chart-reference:#8a8478;--cds-chart-muted:#c8c2b6;--cds-chart-grid:#eeebe4;--cds-chart-axis:#cfcabe;
+  --cds-font-weight-medium:500;--cds-radius:14px;--cds-dur-slow:.3s;
+  --color-bg:#FAF7F6;--color-panel:#FFFFFF;--color-fg:#2F3538;--color-fg-muted:#6E6568;--color-border-line:#E9DEDB;
+  --color-bad:#D8363F;--color-ok:#2F7A4B;
+  --cds-surface-popover:#FFFFFF;--cds-border:#D8C9C5;--cds-shadow-popover:0 6px 20px rgba(126,18,56,.12);--cds-text-secondary:#2F3538;
+  --cds-chart-reference:#9A8F92;--cds-chart-muted:#D8C9C5;--cds-chart-grid:#F1EAE8;--cds-chart-axis:#D8C9C5;
+  --shadow:0 1px 2px rgba(47,53,56,.06),0 4px 16px rgba(126,18,56,.05);
 }
 html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
-body{padding:20px}
+body{font:14px/1.45 var(--font-anthropic-sans);padding:0 max(4vw,16px) 48px}
+.wrap{max-width:1240px;margin:0 auto}
+.brandbar{display:flex;align-items:center;gap:16px;padding-block:18px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;max-width:100%}
+.brand .mark{width:44px;height:44px}
+.brand .word{height:22px;width:auto}
+.brand .product{font-family:var(--font-anthropic-serif);font-size:15px;color:var(--color-fg-muted);padding-left:12px;border-left:1px solid #D8C9C5;white-space:nowrap}
+.rule{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--coral),var(--red) 45%,var(--crimson) 70%,var(--wine));margin-bottom:22px}
+.cz-card{box-shadow:var(--shadow)}
+.cz-chip[aria-pressed=true]{background:var(--crimson)!important;border-color:var(--crimson)!important;color:#fff!important}
+.cz-tab[aria-selected=true]{border-bottom-color:var(--crimson)!important}
+.dash-select:focus,.cz-fbox select:focus{outline:2px solid var(--crimson);outline-offset:1px}
 .dash-select{font:inherit;font-size:var(--cds-font-size-body);padding:.3rem .5rem;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel);color:var(--color-fg)}
 .dash-skeleton{background:linear-gradient(90deg,#f0eee9 25%,#e8e5df 50%,#f0eee9 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--cds-radius)}
 @keyframes sk{to{background-position:-200% 0}}
@@ -36,7 +51,7 @@ body{padding:20px}
 <style>
 .cz{font-family:var(--font-anthropic-sans);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
 .cz-head{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:flex-end;justify-content:space-between}
-.cz-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.cz-title{font-family:var(--font-anthropic-serif);font-weight:500;line-height:1.1;font-size:clamp(28px,3.6vw,38px);font-size:var(--cds-font-size-title);margin:0}
 .cz-sub{margin:var(--cds-gap-xs) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
 .cz-take{margin:0;font-size:var(--cds-font-size-body);line-height:1.5;max-width:60rem}
 .cz-take b{font-variant-numeric:tabular-nums}
@@ -102,6 +117,13 @@ body{padding:20px}
 @media (max-width:700px){.cz .hs{display:none}}
 </style>
 
+<div class="wrap">
+<header class="brandbar"><div class="brand">
+  <img class="mark" src="/brand-mark.png" alt="">
+  <img class="word" src="/brand-word.png" alt="global·talsa">
+  <span class="product">Mercado China 2026</span>
+</div></header>
+<div class="rule"></div>
 <div class="cz">
   <div class="cz-head">
     <div>
@@ -298,7 +320,7 @@ body{padding:20px}
   window.CZ_LATE.push(function () {
     const CZ = window.CZ;
     const TEMPS = ['2023-24', '2024-25', '2025-26', '2026-27'];
-    const tcol = (t) => t === '2026-27' ? 'var(--color-bad)' : dash.colors[TEMPS.indexOf(t) % dash.colors.length];
+    const tcol = (t) => ({'2023-24': '#D8C9C5', '2024-25': '#9A8F92', '2025-26': '#EF7B52', '2026-27': '#A61C34'})[t] || '#9A8F92';
     const ax = (g) => { g.attr('font-size', null).attr('font-family', null); g.selectAll('text').style('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)'); g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'); };
     const weeks = (rs) => [...new Map(rs.map((r) => [r.semana, +r.orden])).entries()].sort((a, b) => a[1] - b[1]).map((e) => e[0]);
     const frame = (el, rs, field, H, fmtY) => {
@@ -385,6 +407,7 @@ body{padding:20px}
       <li>Desde el 11/11 se cargan sólo los lotes con precio, sin importador ni pallets. Los pedidos de referencia indican la calidad (buena, media). No hay reportes del 12, 13, 15, 20 y 29/11.</li>
     </ul>
   </section>
+</div>
 </div>
 
 <script>

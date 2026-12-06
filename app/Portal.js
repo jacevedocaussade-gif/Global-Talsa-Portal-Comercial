@@ -34,8 +34,8 @@ export default function Portal({ user }) {
     <div className={`shell ${menu ? "open" : ""}`}>
       <aside className="side">
         <button className="brand" onClick={() => go("")}>
-          <img src="/logo.svg" alt="" width="32" height="32" />
-          <span><b>Global Talsa</b><small>PORTAL COMERCIAL</small></span>
+          <img src="/brand-mark.png" alt="" width="36" height="36" />
+          <span><img src="/brand-word-dark.png" alt="global·talsa" height="18" /><small>PORTAL COMERCIAL</small></span>
         </button>
         <nav>
           <button className={`nav ${!cur ? "on" : ""}`} onClick={() => go("")}>Inicio</button>

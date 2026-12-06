@@ -16,7 +16,7 @@
   };
 
   window.dash = {
-    colors: ['#8c1d40', '#3f6fb5', '#e08a2c', '#2f9a8a', '#7d5bb5', '#7a8b2f', '#c4569a', '#5b6573'],
+    colors: ['#A61C34', '#5B6B73', '#EF7B52', '#7E1238', '#C7862B', '#2F7A4B', '#D8363F', '#9A8F92'],
     data: (id) => store.get(id) || {status: 'loading', data: []},
     calc: (id, def) => { calcs.set(id, def); if (!store.has(id)) store.set(id, {status: 'loading', data: []}); },
     draw: (name, fn) => { if (fn) draws.set(name, fn); run(name); },
