@@ -1,0 +1,269 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mercado a FOB Cerezas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: herramienta de precios para exportador de cerezas
+   IDEA la liquidación de una venta en China: del precio de mercado bajando línea a línea hasta FOB y NGR
+   PICTURE cascada grande de barras que se encogen del FOT al FOB eqv. y NGR, viva al cambiar precio
+   COLOUR blanco, tinta casi negra, rojo cereza #a3112e dominante, verde tallo #3d7a2b como acento de resultado
+   TYPE Space Grotesk 600 títulos y cifras + Inter texto
+   LAYOUT laptop: título y franja de supuestos clave arriba; izquierda controles + tabla de precios, derecha cascada; teléfono: título, resultado, controles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0d);--ink:light-dark(#1a1114,#f4eced);--mut:light-dark(#6d5e62,#b5a5a9);--line:light-dark(#eadfe1,#3a272c);--sunk:light-dark(#fbf5f6,#1f1216);--cherry:light-dark(#a3112e,#ff5a76);--cherry2:light-dark(#f6dde2,#4a1a24);--stem:light-dark(#2f6b22,#7fd067);--neg:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--cherry);color:#fff;padding-block:22px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+h1{font:600 clamp(28px,4vw,40px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
+header p{margin:4px 0 0;opacity:.9;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px;font-size:13px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.panel+.panel{margin-top:16px}
+h2{font:600 18px/1.2 "Space Grotesk",sans-serif;margin:0 0 4px}
+.note{color:var(--mut);font-size:13px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 12px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;padding:7px 9px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--cherry);outline-offset:1px}
+.seg{display:flex;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 6px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--cherry);color:#fff}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.warn{color:var(--neg)}
+.btn{font:inherit;font-size:14px;border:1px solid var(--cherry);color:var(--cherry);background:transparent;border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn:hover{background:var(--cherry2)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;color:var(--mut);text-align:left;font-size:13px;padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:4px 6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td input,td select{padding:5px 6px;font-size:15px}
+tr.sel td{background:var(--sunk)}
+tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--cherry)}
+.x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:18px;padding:4px 8px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-bottom:16px}
+.big>div{background:var(--sunk);border-radius:10px;padding:12px}
+.big .lbl{font-size:13px;color:var(--mut)}
+.big .val{font:600 clamp(22px,2.4vw,28px)/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big .main{background:var(--cherry);color:#fff}.big .main .lbl{color:#fff;opacity:.85}
+.big .sub{font-size:13px;color:var(--mut)}.big .main .sub{color:#fff;opacity:.85}
+.casc .r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 92px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.casc .nm{font-size:14px}.casc .nm small{display:block;color:var(--mut);font-size:13px}
+.casc .bar{height:14px;background:var(--sunk);border-radius:3px;position:relative;overflow:hidden}
+.casc .bar i{position:absolute;top:0;bottom:0;background:var(--cherry2)}
+.casc .tot .bar i{background:var(--cherry)}
+.casc .fin .bar i{background:var(--stem)}
+.casc .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.casc .tot .nm,.casc .tot .v{font-weight:600}
+.casc .fin .nm,.casc .fin .v{font-weight:600;color:var(--stem)}
+.casc .sep{font-size:13px;color:var(--mut);padding:10px 0 2px;font-weight:500}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+summary{cursor:pointer;font:600 16px "Space Grotesk",sans-serif}
+.asm{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px;margin-top:12px}
+.neg{color:var(--neg)}
+.foot{font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 3px}.casc .r{grid-template-columns:minmax(0,1fr) 70px 82px}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div><h1>Mercado a FOB Cerezas</h1><p>Precio de venta en destino → FOB Chile marítimo y NGR por kg. Misma lógica que Market → NGR de GTF.</p></div>
+  <div class="chips" id="chips"></div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+  <div>
+    <form class="panel" id="f" autocomplete="off">
+      <h2>Embarque y producto</h2>
+      <p class="note">Envío marítimo. Aplica a todas las líneas de precio.</p>
+      <div class="row">
+        <div><label for="market">Mercado</label><select id="market"></select></div>
+              </div>
+      <p class="hint" id="frhint"></p>
+      <div class="row">
+        <div><label for="species">Especie</label><select id="species"></select></div>
+        <div><label for="variety">Variedad</label><select id="variety"></select></div>
+        <div><label for="other">Otras comisiones s/FOB</label><select id="other"></select></div>
+      </div>
+    </form>
+
+    <div class="panel">
+      <h2 id="ptitle">Precios de mercado</h2>
+      <p class="note" id="pnote"></p>
+      <div class="scroll"><table>
+        <thead><tr><th>Formato</th><th>Calibre</th><th class="n" id="thp">Precio/caja</th><th class="n">FOB eqv/kg</th><th class="n">NGR/kg</th><th></th></tr></thead>
+        <tbody id="lines"></tbody>
+      </table></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" type="button" id="add">Agregar línea</button><button class="btn" type="button" id="clear">Limpiar todo</button></div>
+      <p class="hint">Toca una línea para ver su cascada. Las líneas que vienen al abrir son ejemplo.</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <div class="big" id="big"></div>
+      <h2>Del mercado al productor</h2>
+      <p class="note" id="cnote"></p>
+      <div class="casc" id="casc"></div>
+    </div>
+
+    <div class="panel">
+      <details id="asmbox"><summary>Supuestos</summary>
+        <p class="note" style="margin-top:8px">Copiados de GTF - Calculator al 1-dic-2026. Los cambios quedan guardados en este navegador.</p>
+        <div class="asm" id="asm"></div>
+        <h2 style="margin-top:18px">Flete marítimo + seguro por mercado, USD/kg</h2>
+        <div class="scroll"><table id="mkts"></table></div>
+        <div style="margin-top:12px"><button class="btn" type="button" id="reset">Volver a valores GTF</button></div>
+      </details>
+    </div>
+    <p class="foot">Estimación. El retorno real depende de la liquidación final.</p>
+  </div>
+</div></main>
+
+<script>
+{
+const DEF={fx:6.71,china:{custComm:6,vat:9,arrivalAir:15.4,arrivalSea:2.5},airport:0.5,gtf:5,dctech:4,materials:0.45,inland:0.07,factor:1.2,
+markets:[["China","RMB",7,0.53],["Hong Kong","USD",7,0.53],["Taiwan","USD",7,0.53],["South Korea","USD",7,0.53],["Thailand","USD",7,0.53],["Vietnam","USD",7,0.53],["United States","USD",7,0.6],["Europe","USD",7,0.53],["Canada","USD",7,0.53],["India","USD",7,0.53],["Malaysia","USD",7,0.53],["Singapore","USD",7,0.53],["Philippines","USD",7,0.53],["Cambodia","USD",7,0.53],["Brazil","USD",7,null],["Panama","USD",2.9,0.53],["Argentina","USD",32,0.53]].map(([name,currency,air,sea])=>({name,currency,air,sea})),
+species:[{name:"Cherries",packhouse:1.375},{name:"Cherry Plums",packhouse:1}],
+varieties:[["Cherries","Sin royalty",0],["Cherries","Con royalty (BQ Genetics)",6.5],["Cherry Plums","Sweet Pixie 1",6],["Cherry Plums","Sweet Pixie 2",6],["Cherry Plums","Rainierplum",6.5]].map(([species,variety,royalty])=>({species,variety,royalty})),
+otherOptions:[0,1,2,3,4],
+packs:[["5Kg Generica",5],["2.5kg Generica",2.5],["GlobalAG 10x1lb bags (5kg)",5],["GlobalAG 2.5kg",2.5],["GlobalAG 2kg",2],["GlobalAG 2x2.5kg Master",5],["Colchagua 2.5kg",2.5],["Colchagua 2kg",2],["12x1.5lbr/clamshell",8.165],["4x1kg",4],["Punnet 10 x 500g",5]].map(([name,kg])=>({name,kg})),
+sizes:["L","XL","J","2J","3J","4J","Mixed"],
+rates:{"2026-W41":{"Cambodia":2.7,"China":4.1,"Europe":4.08,"India":2.45,"Malaysia":2.7,"Philippines":2.7,"South Korea":3,"Taiwan":3.5,"United States":2.8,"Vietnam":2.7},"2026-W42":{"Cambodia":3.1,"China":4.1,"Europe":2.7,"Hong Kong":3.1,"India":4.3,"Malaysia":3.1,"Philippines":3.1,"South Korea":4.1,"Taiwan":4.1,"Thailand":3.7,"United States":3.5,"Vietnam":3.1},"2026-W43":{"Brazil":1.9,"China":4.4,"Europe":2.9,"Hong Kong":3.3,"India":4.5,"Singapore":3.7,"South Korea":4.3,"Taiwan":4.3,"Thailand":3.9,"United States":3.7},"2026-W44":{"Brazil":2.1,"Cambodia":4.3,"Canada":3.6,"China":4.6,"Europe":3.3,"Hong Kong":4.2,"India":3.8,"Malaysia":4.2,"Philippines":4.3,"Singapore":4.2,"South Korea":4.2,"Taiwan":4.6,"Thailand":4.2,"United States":3.9,"Vietnam":4.3},"2026-W45":{"Cambodia":5.5,"Canada":3.8,"China":5.5,"Europe":4.5,"Hong Kong":5.5,"India":5.5,"Malaysia":5.5,"Philippines":5.5,"Singapore":5.5,"South Korea":5.5,"Taiwan":5.5,"Thailand":5.5,"United States":4.2,"Vietnam":5.5},"2026-W46":{"Cambodia":5.7,"China":5.7,"Europe":4.7,"Hong Kong":5.7,"India":5.7,"Malaysia":5.7,"Philippines":5.7,"Singapore":5.7,"South Korea":5.7,"Taiwan":5.7,"Thailand":5.7,"United States":4.4,"Vietnam":5.7},"2026-W47":{"Cambodia":5.9,"China":5.9,"Europe":4.9,"Hong Kong":5.9,"India":5.9,"Malaysia":5.9,"Philippines":5.9,"Singapore":5.9,"South Korea":5.9,"Taiwan":5.9,"Thailand":5.9,"United States":4.6,"Vietnam":5.9}}};
+const EX=[["5Kg Generica","2J",520],["5Kg Generica","J",430],["5Kg Generica","XL",360],["2.5kg Generica","XL",175]];
+const $=s=>document.querySelector(s), esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const x=parseFloat(String(v??"").replace(",","."));return isFinite(x)?x:0};
+const f2=v=>(v<0?"−":"")+Math.abs(v).toLocaleString("es-CL",{minimumFractionDigits:2,maximumFractionDigits:2});
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}, save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const isoWeek=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)};
+let A=load("mf_asm",null)||structuredClone(DEF);
+let S=load("mf_state",null)||{market:"China",mode:"Sea",airsrc:"week",week:isoWeek(new Date())+1,year:new Date().getFullYear(),species:"Cherries",variety:"Sin royalty",other:0};
+let L=load("mf_lines",null)||EX.map(([pack,size,price])=>({pack,size,price}));
+let SEL=0; S.mode="Sea";
+const mkt=()=>A.markets.find(m=>m.name===S.market)||A.markets[0];
+const packKg=n=>(A.packs.find(p=>p.name===n)||A.packs[0]).kg;
+
+function freight(){const m=mkt();
+  if(S.mode==="Sea") return {rate:m.sea==null?0:num(m.sea),txt:m.sea==null?`Sin flete marítimo para ${m.name}; se excluye`:`Flete marítimo + seguro ${f2(num(m.sea))} USD/kg`,warn:m.sea==null};
+  if(S.airsrc!=="week") return {rate:num(m.air),txt:`Flete aéreo estándar ${f2(num(m.air))} USD/kg`};
+  const key=`${Math.round(num(S.year))}-W${Math.round(num(S.week))}`, raw=A.rates[key]?.[m.name];
+  if(raw==null) return {rate:num(m.air),txt:`Sin tarifa para ${m.name} ${key}: se usa estándar ${f2(num(m.air))} USD/kg`,warn:true};
+  return {rate:raw*num(A.factor),txt:`${key}: ${f2(raw)} × ${f2(num(A.factor))} sobrepeso = ${f2(raw*num(A.factor))} USD/kg`};
+}
+function engine(price,kgBox){
+  const m=mkt(), cn=m.currency==="RMB", air=S.mode==="Air", c=A.china, fx=num(A.fx);
+  const sp=A.species.find(s=>s.name===S.species)||A.species[0];
+  const va=A.varieties.find(v=>v.species===sp.name&&v.variety===S.variety)||A.varieties.find(v=>v.species===sp.name)||{royalty:0};
+  const pk=num(price)/(S.unit==="kg"?1:kgBox), fr=freight().rate, airport=air?num(A.airport):0, arrival=cn?num(air?c.arrivalAir:c.arrivalSea):0;
+  const r={cn,air,fx,kgBox,freight:fr,airport,arrival,cc:num(c.custComm),royaltyPct:num(va.royalty),otherPct:num(S.other)};
+  if(cn){r.fot=pk;r.custComm=pk*r.cc/100;r.net=pk-r.custComm;r.exVat=r.net/(1+num(c.vat)/100);r.vatAmt=r.net-r.exVat;r.cifRmb=r.exVat-arrival;r.cif=r.cifRmb/fx}else r.cif=pk;
+  r.fob=r.cif-fr; r.fobEq=r.fob-airport;
+  r.gtf=r.fobEq*num(A.gtf)/100; r.dctech=r.fobEq*num(A.dctech)/100; r.royalty=r.fobEq*r.royaltyPct/100; r.other=r.fobEq*r.otherPct/100;
+  r.packhouse=num(sp.packhouse); r.materials=num(A.materials); r.inland=num(A.inland);
+  r.ngr=r.fobEq-r.gtf-r.dctech-r.royalty-r.other-r.packhouse-r.materials-r.inland;
+  return r;
+}
+const opts=(arr,cur)=>arr.map(v=>`<option${v===cur?" selected":""}>${esc(v)}</option>`).join("");
+function fillForm(){
+  $("#market").innerHTML=opts(A.markets.map(m=>m.name),S.market);
+  $("#species").innerHTML=opts(A.species.map(s=>s.name),S.species);
+  const vs=A.varieties.filter(v=>v.species===S.species).map(v=>v.variety); if(!vs.includes(S.variety)) S.variety=vs[0];
+  $("#variety").innerHTML=opts(vs,S.variety);
+  $("#other").innerHTML=A.otherOptions.map(o=>`<option value="${o}"${o==S.other?" selected":""}>${o}%</option>`).join("");
+    document.querySelectorAll("[data-seg]").forEach(s=>s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(S[s.dataset.seg]===b.dataset.v))));
+}
+function renderLines(){
+  const cn=mkt().currency==="RMB";
+  $("#thp").textContent=cn?"FOT ¥/caja":"CIF US$/caja";
+  $("#ptitle").textContent=cn?"Precios FOT China":`Precios CIF ${mkt().name}`;
+  $("#pnote").textContent=cn?"Precio de venta en mercado mayorista, RMB por caja, IVA incluido.":"Precio CIF en destino, USD por caja.";
+  $("#lines").innerHTML=L.map((l,i)=>`<tr data-i="${i}" class="${i===SEL?"sel":""}">
+    <td><select data-k="pack" aria-label="Formato">${opts(A.packs.map(p=>p.name),l.pack)}</select></td>
+    <td><select data-k="size" aria-label="Calibre" style="width:72px">${opts(A.sizes,l.size)}</select></td>
+    <td class="n"><input data-k="price" inputmode="decimal" aria-label="Precio" value="${esc(l.price)}" style="width:84px;text-align:right"></td>
+    <td class="n" data-o="fob"></td><td class="n" data-o="ngr"></td>
+    <td><button class="x" type="button" data-del="${i}" aria-label="Quitar línea">×</button></td></tr>`).join("")||`<tr><td colspan="6" class="note" style="padding:14px 6px">Sin líneas. Agrega una para empezar.</td></tr>`;
+  updateOut();
+}
+function updateOut(){
+  document.querySelectorAll("#lines tr[data-i]").forEach(tr=>{const l=L[+tr.dataset.i], r=engine(l.price,packKg(l.pack));
+    const o=tr.querySelector('[data-o=fob]'); o.textContent=f2(r.fobEq); o.className="n"+(r.fobEq<0?" neg":"");
+    const g=tr.querySelector('[data-o=ngr]'); g.textContent=f2(r.ngr); g.className="n"+(r.ngr<0?" neg":"");});
+  renderResult();
+}
+function renderResult(){
+  const fr=freight(); $("#frhint").textContent=fr.txt; $("#frhint").className="hint"+(fr.warn?" warn":"");
+  const m=mkt(); $("#chips").innerHTML=[`TC ${f2(num(A.fx))} RMB/USD`,`${m.name} · marítimo`,`Flete ${f2(fr.rate)} USD/kg`].map(t=>`<span class="chip">${esc(t)}</span>`).join("");
+  const l=L[SEL]; if(!l){$("#big").innerHTML="";$("#casc").innerHTML="";$("#cnote").textContent="Agrega una línea de precio.";return}
+  const kg=packKg(l.pack), r=engine(l.price,kg), air=r.air;
+  $("#cnote").textContent=`${l.pack} ${l.size} · ${S.variety} · ${m.name}, ${air?"aéreo":"marítimo"} · USD por kg salvo indicación`;
+  $("#big").innerHTML=[
+    {c:"main",lbl:air?"FOB Chile Air eqv.":"FOB Chile",val:`US$ ${f2(r.fobEq)}`,sub:`por kg · US$ ${f2(r.fobEq*kg)} por caja de ${kg} kg`},
+    {lbl:"Net Grower Return",val:`US$ ${f2(r.ngr)}`,sub:`por kg · US$ ${f2(r.ngr*kg)} por caja`,neg:r.ngr<0},
+    {lbl:"CIF",val:`US$ ${f2(r.cif)}`,sub:r.cn?`por kg · ¥${f2(r.cifRmb)}/kg en RMB`:`por kg · US$ ${f2(r.cif*kg)} por caja`}
+  ].map(b=>`<div class="${b.c||""}"><div class="lbl">${esc(b.lbl)}</div><div class="val${b.neg?" neg":""}">${esc(b.val)}</div><div class="sub">${esc(b.sub)}</div></div>`).join("");
+  const rows=[], fx=r.fx, top=r.cn?r.fot/fx:r.cif;
+  if(r.cn){
+    rows.push({n:"Venta FOT China",s:"Precio mayorista, ¥/kg",v:r.fot,cur:"¥",u:r.fot/fx,t:"tot"});
+    rows.push({n:"Comisión cliente",s:`${r.cc}% del FOT`,v:-r.custComm,cur:"¥",u:r.custComm/fx});
+    rows.push({n:"IVA",s:`${A.china.vat}% incluido en precio`,v:-r.vatAmt,cur:"¥",u:r.vatAmt/fx});
+    rows.push({n:"Costos de arribo",s:air?"Aéreo, ¥/kg":"Marítimo, ¥/kg",v:-r.arrival,cur:"¥",u:r.arrival/fx});
+    rows.push({n:"CIF China",s:`¥ ÷ ${f2(fx)} = USD`,v:r.cif,u:r.cif,t:"tot"});
+  } else rows.push({n:`CIF ${m.name}`,s:"Precio de mercado",v:r.cif,u:r.cif,t:"tot"});
+  rows.push({n:`Flete ${air?"aéreo":"marítimo"} + seguro`,s:`${m.name}, USD/kg`,v:-r.freight,u:r.freight});
+  if(air){rows.push({n:"FOB Chile Air",v:r.fob,u:r.fob,t:"tot"});rows.push({n:"Costos aeropuerto",s:"Solo aéreo",v:-r.airport,u:r.airport})}
+  rows.push({n:air?"FOB Chile Air eqv.":"FOB Chile",v:r.fobEq,u:r.fobEq,t:"tot"});
+  rows.push({sep:"De FOB a retorno productor"});
+  rows.push({n:"Comisión exportación GTF",s:`${A.gtf}% s/FOB`,v:-r.gtf,u:r.gtf});
+  rows.push({n:"Comisión DC Tech",s:`${A.dctech}% s/FOB`,v:-r.dctech,u:r.dctech});
+  if(r.royaltyPct) rows.push({n:"Royalty varietal",s:`${r.royaltyPct}% s/FOB`,v:-r.royalty,u:r.royalty});
+  if(r.otherPct) rows.push({n:"Otras comisiones",s:`${r.otherPct}% s/FOB`,v:-r.other,u:r.other});
+  rows.push({n:"Packing",s:S.species,v:-r.packhouse,u:r.packhouse});
+  rows.push({n:"Materiales de embalaje",v:-r.materials,u:r.materials});
+  rows.push({n:"Flete interno a puerto",v:-r.inland,u:r.inland});
+  rows.push({n:"Net Grower Return",s:"NGR",v:r.ngr,u:r.ngr,t:"fin"});
+  let run=top;
+  $("#casc").innerHTML=rows.map(x=>{ if(x.sep) return `<div class="sep">${esc(x.sep)}</div>`;
+    let left,w; const sc=v=>top>0?Math.max(0,Math.min(100,v/top*100)):0;
+    if(x.t){run=x.u;left=0;w=sc(x.u)} else {w=sc(x.u);left=sc(run-x.u);run-=x.u}
+    return `<div class="r ${x.t||""}"><div class="nm">${esc(x.n)}${x.s?`<small>${esc(x.s)}</small>`:""}</div><div class="bar"><i style="left:${left}%;width:${w}%"></i></div><div class="v${x.v<0&&x.t?" neg":""}">${x.v<0?"−":""}${x.cur==="¥"?"¥":"$"}${f2(Math.abs(x.v))}</div></div>`}).join("");
+}
+function renderAsm(){
+  const F=[["fx","TC RMB por USD"],["china.custComm","Comisión cliente China %"],["china.vat","IVA China %"],["china.arrivalSea","Arribo marítimo ¥/kg"],["gtf","Comisión GTF %"],["dctech","Comisión DC Tech %"],["materials","Materiales USD/kg"],["inland","Flete interno USD/kg"],...A.species.map((s,i)=>[`species.${i}.packhouse`,`Packing ${s.name} USD/kg`]),...A.varieties.map((v,i)=>[`varieties.${i}.royalty`,`Royalty ${v.variety} %`])];
+  const get=p=>p.split(".").reduce((o,k)=>o?.[k],A);
+  $("#asm").innerHTML=F.map(([p,l])=>`<div><label for="a-${p}">${esc(l)}</label><input id="a-${p}" data-a="${p}" inputmode="decimal" value="${esc(get(p))}"></div>`).join("");
+  $("#mkts").innerHTML=`<thead><tr><th>Mercado</th><th>Moneda</th><th class="n">Marítimo</th></tr></thead><tbody>`+A.markets.map((m,i)=>`<tr><td>${esc(m.name)}</td><td>${esc(m.currency)}</td><td class="n"><input data-a="markets.${i}.sea" inputmode="decimal" value="${esc(m.sea??"")}" placeholder="—" style="width:80px;text-align:right"></td></tr>`).join("")+"</tbody>";
+}
+function renderAF(){
+  const wk=Object.keys(A.rates).sort(), ms=A.markets.map(m=>m.name);
+  $("#af").innerHTML=`<thead><tr><th>Mercado</th>${wk.map(w=>`<th class="n">${esc(w.replace(/^\d+-/,""))}</th>`).join("")}</tr></thead><tbody>`+ms.map(m=>`<tr><td style="white-space:nowrap">${esc(m)}</td>${wk.map(w=>`<td class="n"><input data-r="${esc(w)}|${esc(m)}" inputmode="decimal" value="${esc(A.rates[w][m]??"")}" placeholder="—" style="width:58px;text-align:right"></td>`).join("")}</tr>`).join("")+"</tbody>";
+}
+const persist=()=>{save("mf_asm",A);save("mf_state",S);save("mf_lines",L)};
+$("#f").addEventListener("submit",e=>e.preventDefault());
+$("#f").addEventListener("click",e=>{const b=e.target.closest("[data-seg] button");if(!b)return;S[b.parentElement.dataset.seg]=b.dataset.v;fillForm();renderLines();persist()});
+$("#f").addEventListener("input",e=>{const t=e.target;
+  if(t.id==="market"){S.market=t.value;renderLines()} else if(t.id==="species"){S.species=t.value;fillForm()} else if(t.id==="variety")S.variety=t.value;
+  else if(t.id==="other")S.other=num(t.value); else if(t.id==="week")S.week=t.value; else if(t.id==="year")S.year=t.value;
+  updateOut();persist()});
+$("#lines").addEventListener("input",e=>{const tr=e.target.closest("tr[data-i]");if(!tr)return;L[+tr.dataset.i][e.target.dataset.k]=e.target.value;SEL=+tr.dataset.i;document.querySelectorAll("#lines tr").forEach(r=>r.classList.toggle("sel",r===tr));updateOut();persist()});
+$("#lines").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){L.splice(+d.dataset.del,1);SEL=Math.max(0,Math.min(SEL,L.length-1));renderLines();persist();return}
+  const tr=e.target.closest("tr[data-i]");if(tr&&+tr.dataset.i!==SEL){SEL=+tr.dataset.i;document.querySelectorAll("#lines tr").forEach(r=>r.classList.toggle("sel",r===tr));renderResult()}});
+$("#add").onclick=()=>{const p=L[L.length-1];L.push({pack:p?.pack||"5Kg Generica",size:p?.size||"2J",price:""});SEL=L.length-1;renderLines();persist();document.querySelector(`#lines tr[data-i="${SEL}"] input`)?.focus()};
+$("#clear").onclick=e=>{const b=e.currentTarget;if(b.dataset.ok){L=[];SEL=0;renderLines();persist();b.textContent="Limpiar todo";delete b.dataset.ok}else{b.dataset.ok=1;b.textContent="¿Seguro? Toca de nuevo";setTimeout(()=>{b.textContent="Limpiar todo";delete b.dataset.ok},3000)}};
+document.querySelector("#asmbox").parentElement.addEventListener("input",e=>{const t=e.target;
+  if(t.dataset.a){const ks=t.dataset.a.split("."), last=ks.pop(), o=ks.reduce((o,k)=>o[k],A); o[last]=(last==="sea"&&t.value.trim()==="")?null:num(t.value)}
+  else if(t.dataset.r){const [w,m]=t.dataset.r.split("|"); if(t.value.trim()==="") delete A.rates[w][m]; else A.rates[w][m]=num(t.value)} else return;
+  updateOut();persist()});
+$("#reset").onclick=()=>{A=structuredClone(DEF);fillForm();renderAsm();renderLines();persist()};
+if(0)$("#addweek").onclick=()=>{const v=$("#nweek").value.trim().toUpperCase(), m=v.match(/^(\d{4})-?W?(\d{1,2})$/);if(!m){$("#nweek").focus();return}const k=`${m[1]}-W${+m[2]}`;A.rates[k]=A.rates[k]||{};$("#nweek").value="";renderAF();persist()};
+fillForm();renderAsm();renderLines();
+}
+</script>
+
+</body></html>

@@ -1,0 +1,57 @@
+:root{--coral:#EF7B52;--red:#D8363F;--crimson:#A61C34;--wine:#7E1238;--ink:#2F3538;--muted:#6E6568;--bg:#FAF7F6;--surface:#fff;--line:#E9DEDB;--side:#1d1416;--side-ink:#e9dfe0;--side-mut:#a8999c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+
+/* Login */
+.login{min-height:100%;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,var(--coral),var(--red) 45%,var(--crimson) 70%,var(--wine))}
+.login-card{background:var(--surface);border-radius:16px;padding:32px;width:min(380px,100%);display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.login-card h1{margin:4px 0 0;font-size:24px}
+.login-card label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.login-card input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.login-card input:focus{outline:2px solid var(--crimson);outline-offset:1px}
+.login-card button{margin-top:8px;padding:11px;border:0;border-radius:8px;background:var(--crimson);color:#fff;font-weight:600;font-size:15px}
+.muted{margin:0;color:var(--muted)}
+.err{margin:0;color:#b42318;background:#fdecea;padding:8px 10px;border-radius:8px}
+
+/* Shell */
+.shell{display:grid;grid-template-columns:260px 1fr;height:100vh}
+.side{background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:18px 16px;background:none;border:0;color:inherit;text-align:left}
+.brand span{display:grid}.brand small{font-size:10px;letter-spacing:.08em;color:var(--side-mut)}
+nav{padding:4px 10px 16px;flex:1}
+.grp{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--side-mut);padding:16px 8px 6px;font-weight:600}
+.nav{display:block;width:100%;text-align:left;background:none;border:0;color:var(--side-ink);padding:8px 10px;border-radius:8px}
+.nav:hover{background:rgba(255,255,255,.06)}
+.nav.on{background:#fff;color:var(--ink);font-weight:600}
+.me{display:flex;justify-content:space-between;padding:14px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:var(--side-mut)}
+.me a{color:var(--coral);text-decoration:none}
+.main{display:flex;flex-direction:column;min-height:0}
+.top{display:flex;align-items:center;gap:16px;padding:14px 24px;background:var(--surface);border-bottom:1px solid var(--line)}
+.top::after{content:"";position:absolute}
+.crumb{flex:1}.crumb small{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.crumb h1{margin:0;font-size:20px}
+.actions{display:flex;gap:8px}
+.actions button,.actions a{border:1px solid var(--crimson);color:var(--crimson);background:none;border-radius:8px;padding:7px 12px;text-decoration:none;font-size:13.5px;white-space:nowrap}
+.actions button{background:var(--crimson);color:#fff}
+.frame{flex:1;width:100%;border:0;background:#fff}
+.home{padding:24px;overflow:auto}
+.lead{margin:0 0 8px;color:var(--muted);font-size:15px}
+.home h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{display:grid;gap:6px;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--crimson);border-radius:12px;padding:16px;color:var(--ink)}
+.card:hover{box-shadow:0 4px 16px rgba(126,18,56,.10)}
+.card b{font-size:15px}.card span{color:var(--muted);font-size:13px}
+.burger,.scrim{display:none}
+
+@media(max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;inset:0 auto 0 0;width:270px;z-index:20;transform:translateX(-100%);transition:transform .2s}
+  .open .side{transform:none}
+  .open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10}
+  .burger{display:block;border:0;background:none;font-size:22px;padding:0 4px}
+  .top{padding:12px 14px;flex-wrap:wrap}
+  .actions a{display:none}
+}
