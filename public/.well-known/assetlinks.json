@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.globaltalsa.portal",
+      "sha256_cert_fingerprints": ["4C:F6:D2:A6:A8:AC:69:87:B8:2E:49:CE:F7:12:51:C2:C3:8D:04:E2:1F:3C:D9:2C:FD:43:10:F0:76:B8:36:72"]
+    }
+  }
+]
