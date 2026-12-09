@@ -6,6 +6,8 @@ export default function Portal() {
   const [cur, setCur] = useState(null);
   const [menu, setMenu] = useState(false);
   const frame = useRef(null);
+  const [q, setQ] = useState("");
+  const [hits, setHits] = useState(null);
 
   useEffect(() => {
     const sync = () => setCur(ALL.find((m) => m.id === location.hash.slice(1) && m.file) || null);
@@ -19,6 +21,37 @@ export default function Portal() {
     if (m?.url) { window.open(m.url, "_blank", "noopener"); setMenu(false); return; }
     location.hash = id || ""; setMenu(false);
   };
+
+  // Buscador de contenedores: filtra el módulo Ventas marítimas China desde fuera de su HTML
+  // (el sync diario reemplaza ese archivo, así que la lógica vive aquí).
+  const BUSCA = "ventas-maritimas-china";
+  const norm = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const applySearch = (scroll) => {
+    const doc = cur?.id === BUSCA ? frame.current?.contentDocument : null;
+    if (!doc || !doc.getElementById("ships")) { setHits(null); return; }
+    if (!doc.getElementById("gt-busca")) {
+      const st = doc.createElement("style");
+      st.id = "gt-busca";
+      st.textContent = "#cbusca{display:none!important}[data-gt-miss]{display:none!important}details[data-gt-hit]>summary{outline:2px solid var(--crimson);outline-offset:-2px}";
+      doc.head.appendChild(st);
+    }
+    const n = norm(q);
+    const ds = [...doc.querySelectorAll("details.panel")];
+    let found = [];
+    ds.forEach((d) => {
+      const id = norm(d.querySelector(".cid")?.firstChild?.textContent);
+      const ok = !n || id.includes(n);
+      d.toggleAttribute("data-gt-miss", !ok);
+      d.toggleAttribute("data-gt-hit", !!n && ok);
+      if (n && ok) found.push(d);
+    });
+    doc.querySelectorAll("[data-ship]").forEach((s) => s.toggleAttribute("data-gt-miss", !!n && !s.querySelector("details:not([data-gt-miss])")));
+    setHits(n ? found.length : null);
+    if (n && found.length === 1) { found[0].open = true; }
+    if (n && found.length && scroll) (found[0].closest("[data-ship]") || found[0]).scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  useEffect(() => { const t = setTimeout(() => applySearch(true), 150); return () => clearTimeout(t); }, [q, cur]);
+  const onSearch = (v) => { setQ(v); if (v && cur?.id !== BUSCA) location.hash = BUSCA; };
 
   const pdf = () => {
     const w = frame.current?.contentWindow;
@@ -58,6 +91,10 @@ export default function Portal() {
             <small>{cur ? cur.group.toUpperCase() : "PORTAL COMERCIAL"}</small>
             <h1>{cur ? cur.title : "Inicio"}</h1>
           </div>
+          <div className="search">
+            <input type="search" value={q} onChange={(e) => onSearch(e.target.value)} onKeyDown={(e) => e.key === "Enter" && applySearch(true)} placeholder="Buscar contenedor (ej. OTPU666422)" aria-label="Buscar contenedor por número" />
+            {q && <span className="hits">{hits == null ? "…" : hits === 0 ? "Sin resultados" : `${hits} contenedor${hits > 1 ? "es" : ""}`}</span>}
+          </div>
           {cur && (
             <div className="actions">
               <button onClick={pdf}>Descargar PDF</button>
@@ -68,7 +105,7 @@ export default function Portal() {
         </header>
 
         {cur ? (
-          <iframe key={cur.id} ref={frame} className="frame" src={`/modulos/${cur.file}`} title={cur.title} />
+          <iframe key={cur.id} ref={frame} className="frame" src={`/modulos/${cur.file}`} title={cur.title} onLoad={() => applySearch(true)} />
         ) : (
           <section className="home">
             <p className="lead">Todas las herramientas comerciales en un solo lugar. Elige un módulo.</p>
