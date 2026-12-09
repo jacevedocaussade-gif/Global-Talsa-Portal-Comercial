@@ -1,0 +1,41 @@
+plugins { id "com.android.application" }
+
+def host = "global-talsa-portal-comercial.vercel.app"
+
+android {
+    namespace "com.globaltalsa.portal"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.globaltalsa.portal"
+        minSdk 21
+        targetSdk 35
+        versionCode (System.getenv("VERSION_CODE") ?: "1").toInteger()
+        versionName "1.0." + (System.getenv("VERSION_CODE") ?: "1")
+        manifestPlaceholders = [hostName: host, launchUrl: "https://" + host + "/?source=app"]
+        resValue "string", "app_name", "Talsa Comercial"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv("KEYSTORE_PATH") ?: "release.jks")
+            storePassword System.getenv("KEYSTORE_PASSWORD")
+            keyAlias "talsa"
+            keyPassword System.getenv("KEYSTORE_PASSWORD")
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0"
+}

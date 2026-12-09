@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Portal Comercial · Global Talsa",
+  "short_name": "Talsa Comercial",
+  "description": "Entorno comercial Global Talsa: Mercado China, ventas marítimas y planes comerciales.",
+  "lang": "es",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF7F6",
+  "theme_color": "#161213",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
