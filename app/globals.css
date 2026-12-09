@@ -53,7 +53,7 @@ nav{padding:4px 10px 16px;flex:1}
   .open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10}
   .burger{display:block;border:0;background:none;font-size:22px;padding:0 4px}
   .top{padding:12px 14px;flex-wrap:wrap}
-  .actions a{display:none}
+  .actions a:not(.edit){display:none}
 }
 
 /* Marca Global Talsa (igual que los módulos) */

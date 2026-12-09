@@ -62,6 +62,7 @@ export default function Portal() {
             <div className="actions">
               <button onClick={pdf}>Descargar PDF</button>
               <a href={`/modulos/${cur.file}`} target="_blank" rel="noopener">Abrir en pestaña</a>
+              {cur.artifact && <a className="edit" href={cur.artifact} target="_blank" rel="noopener">Editar en Claude ↗</a>}
             </div>
           )}
         </header>
