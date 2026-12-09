@@ -56,12 +56,13 @@ export default function Portal() {
           <button className="burger" onClick={() => setMenu(true)} aria-label="Menú">☰</button>
           <div className="crumb">
             <small>{cur ? cur.group.toUpperCase() : "PORTAL COMERCIAL"}</small>
-            <h1>{cur ? cur.title : "Inicio"}</h1>
+            <h1>{cur?.artifact ? <a href={cur.artifact} target="_blank" rel="noopener" title="Abrir el artifact en Claude para editarlo">{cur.title}</a> : cur ? cur.title : "Inicio"}</h1>
           </div>
           {cur && (
             <div className="actions">
               <button onClick={pdf}>Descargar PDF</button>
               <a href={`/modulos/${cur.file}`} target="_blank" rel="noopener">Abrir en pestaña</a>
+              {cur.artifact && <a className="edit" href={cur.artifact} target="_blank" rel="noopener">Editar en Claude ↗</a>}
             </div>
           )}
         </header>
