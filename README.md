@@ -19,7 +19,7 @@ Portal de acceso libre (sin login) que reúne los módulos comerciales (precios 
 Dos formas, ambas abren el portal en pantalla completa y se actualizan solas (el contenido viene siempre de Vercel):
 
 1. **Instalar desde Chrome (recomendado, sin APK):** abrir el link del portal en Chrome Android → menú ⋮ → *Instalar app* / *Agregar a pantalla principal*. Usa `public/manifest.webmanifest`, `public/icons/` y `public/sw.js`.
-2. **APK descargable:** proyecto en `android/` (Trusted Web Activity, paquete `com.globaltalsa.portal`). El workflow `.github/workflows/android-apk.yml` lo compila y lo publica en el Release `android-latest`:
+2. **APK descargable:** proyecto en `android/` (Trusted Web Activity, paquete `com.globaltalsa.portal`). El workflow `.github/workflows/android-apk.yml` (se ejecuta a mano desde Actions) lo compila y lo publica en el Release `android-latest`:
    `https://github.com/jacevedocaussade-gif/global-talsa-portal-comercial/releases/latest/download/talsa-comercial.apk`
    - Necesita los secrets de Actions `ANDROID_KEYSTORE_B64` y `ANDROID_KEYSTORE_PASSWORD` (clave de firma; no subirla al repo).
    - `public/.well-known/assetlinks.json` tiene la huella SHA-256 de esa clave: si se cambia la clave, hay que actualizarla o la app mostrará la barra de URL.
