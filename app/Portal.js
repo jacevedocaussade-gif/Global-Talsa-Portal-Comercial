@@ -32,7 +32,7 @@ export default function Portal() {
     if (!doc.getElementById("gt-busca")) {
       const st = doc.createElement("style");
       st.id = "gt-busca";
-      st.textContent = "[data-gt-miss]{display:none!important}details[data-gt-hit]>summary{outline:2px solid var(--crimson);outline-offset:-2px}";
+      st.textContent = "#cbusca{display:none!important}[data-gt-miss]{display:none!important}details[data-gt-hit]>summary{outline:2px solid var(--crimson);outline-offset:-2px}";
       doc.head.appendChild(st);
     }
     const n = norm(q);
