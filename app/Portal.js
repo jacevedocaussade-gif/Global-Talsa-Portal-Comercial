@@ -16,7 +16,7 @@ const Icon = ({ n }) => (
 
 // Ajustes para teléfono dentro de cada módulo. Viven en el portal porque el sync diario
 // reemplaza los HTML de public/modulos/.
-const MOBILE_CSS = `@media (max-width:860px){
+const MOBILE_CSS = `@media screen and (max-width:860px){
   .brandbar .brand,.brandbar+.rule,#cbusca{display:none!important}
   .brandbar{padding-top:0!important;padding-bottom:0!important;min-height:0!important;border:0!important}
   .brandbar:not(:has(.ver)){display:none!important}
@@ -26,6 +26,14 @@ const MOBILE_CSS = `@media (max-width:860px){
   .cz-ctrl{width:100%}
   .tw,.cz-tw{-webkit-overflow-scrolling:touch}
   body{padding-bottom:16px}
+}
+/* PDF: siempre horizontal, así el módulo se imprime con su vista de escritorio */
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;zoom:.78}
+  .tw,.cz-tw{overflow:visible!important}
+  .kpi,.panel,.cz-card,tr{break-inside:avoid}
+  h2,h3{break-after:avoid}
 }`;
 
 export default function Portal() {
