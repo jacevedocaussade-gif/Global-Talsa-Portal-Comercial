@@ -117,7 +117,13 @@ export default function Portal() {
     const w = frame.current?.contentWindow;
     if (!w) return;
     const prev = w.document.title;
-    w.document.title = `${cur.title} - ${new Date().toISOString().slice(0, 10)}`;
+    let name = `${cur.title} - ${new Date().toISOString().slice(0, 10)}`;
+    // Cherry Plum por semana: el archivo se llama según la semana elegida (pedido de Joaquin).
+    if (cur.id === "cherry-plum-semanas") {
+      const wk = w.document.querySelector('#chips button[aria-pressed="true"]')?.dataset.w;
+      name = wk ? `Necesidad Comercial Semana ${wk}` : "Necesidad Comercial";
+    }
+    w.document.title = name;
     w.focus();
     w.print();
     w.document.title = prev;
