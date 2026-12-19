@@ -75,7 +75,7 @@ h1,h2,.crumb h1,.login-card h1{font-family:var(--f-display);font-weight:500}
 /* Teléfono: barra superior de una línea, módulos en barra inferior tipo app */
 .tabs,.mini,.lupa{display:none}
 @media(max-width:860px){
-  .shell{height:100vh;height:100dvh;grid-template-rows:1fr auto}
+  .shell{position:fixed;inset:0;height:auto;grid-template-rows:minmax(0,1fr) auto}
   .burger{display:none}
   .mini{display:block;border:0;background:none;padding:0;line-height:0}
   .top{gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 10px;flex-wrap:wrap}

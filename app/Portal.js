@@ -26,6 +26,12 @@ const MOBILE_CSS = `@media screen and (max-width:860px){
   .cz-ctrl{width:100%}
   .tw,.cz-tw{-webkit-overflow-scrolling:touch}
   body{padding-bottom:16px}
+  .kpis:not(.panel){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  #kpis.kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .kpis:not(.panel) .kpi{padding:8px 10px!important;border-top-width:3px!important;border-radius:10px!important}
+  .kpis:not(.panel) .kpi .l{font-size:9.5px!important;letter-spacing:.04em!important}
+  .kpis:not(.panel) .kpi .v{font-size:19px!important;overflow-wrap:anywhere}
+  .kpis:not(.panel) .kpi .s{font-size:11px!important}
 }
 /* PDF: siempre horizontal, así el módulo se imprime con su vista de escritorio */
 @page{size:A4 landscape;margin:10mm}
