@@ -2,6 +2,32 @@
 import { useEffect, useRef, useState } from "react";
 import { GROUPS, ALL } from "@/lib/modules";
 
+// Íconos simples para la barra inferior del teléfono.
+const ICONS = {
+  home: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  chart: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+  ship: "M3 17l2 4h14l2-4M5 17V9h14v8M9 9V5h6v4",
+  plan: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7",
+  cal: "M4 6h16v15H4zM4 10h16M9 3v5M15 3v5",
+};
+const Icon = ({ n }) => (
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[n] || ICONS.plan} /></svg>
+);
+
+// Ajustes para teléfono dentro de cada módulo. Viven en el portal porque el sync diario
+// reemplaza los HTML de public/modulos/.
+const MOBILE_CSS = `@media (max-width:860px){
+  .brandbar .brand,.brandbar+.rule,#cbusca{display:none!important}
+  .brandbar{padding-top:0!important;padding-bottom:0!important;min-height:0!important;border:0!important}
+  .brandbar:not(:has(.ver)){display:none!important}
+  .brandbar .ver{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
+  html,body{-webkit-text-size-adjust:100%}
+  .cz-ctrl,.cz-cardhead,.cz-head{flex-wrap:wrap!important;max-width:100%}
+  .cz-ctrl{width:100%}
+  .tw,.cz-tw{-webkit-overflow-scrolling:touch}
+  body{padding-bottom:16px}
+}`;
+
 export default function Portal() {
   const [cur, setCur] = useState(null);
   const [menu, setMenu] = useState(false);
@@ -53,6 +79,19 @@ export default function Portal() {
   useEffect(() => { const t = setTimeout(() => applySearch(true), 150); return () => clearTimeout(t); }, [q, cur]);
   const onSearch = (v) => { setQ(v); if (v && cur?.id !== BUSCA) location.hash = BUSCA; };
 
+  const onFrameLoad = () => {
+    const doc = frame.current?.contentDocument;
+    if (doc && !doc.getElementById("gt-movil")) {
+      const st = doc.createElement("style");
+      st.id = "gt-movil";
+      st.textContent = MOBILE_CSS;
+      doc.head.appendChild(st);
+    }
+    applySearch(true);
+  };
+  const [buscar, setBuscar] = useState(false);
+  const showSearch = !cur || cur.id === BUSCA;
+
   const pdf = () => {
     const w = frame.current?.contentWindow;
     if (!w) return;
@@ -87,25 +126,31 @@ export default function Portal() {
       <main className="main">
         <header className="top">
           <button className="burger" onClick={() => setMenu(true)} aria-label="Menú">☰</button>
+          <button className="mini" onClick={() => go("")} aria-label="Inicio"><img src="/brand-mark.png" alt="" width="28" height="28" /></button>
           <div className="crumb">
             <small>{cur ? cur.group.toUpperCase() : "PORTAL COMERCIAL"}</small>
             <h1>{cur ? cur.title : "Inicio"}</h1>
           </div>
-          <div className="search">
+          {showSearch && (
+            <button className={`lupa ${buscar || q ? "on" : ""}`} onClick={() => setBuscar(!buscar)} aria-label="Buscar contenedor">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+            </button>
+          )}
+          <div className={`search ${showSearch ? "" : "solo-pc"} ${buscar || q ? "abierta" : ""}`}>
             <input type="search" value={q} onChange={(e) => onSearch(e.target.value)} onKeyDown={(e) => e.key === "Enter" && applySearch(true)} placeholder="Buscar contenedor (ej. OTPU666422)" aria-label="Buscar contenedor por número" />
             {q && <span className="hits">{hits == null ? "…" : hits === 0 ? "Sin resultados" : `${hits} contenedor${hits > 1 ? "es" : ""}`}</span>}
           </div>
           {cur && (
             <div className="actions">
-              <button onClick={pdf}>Descargar PDF</button>
+              <button onClick={pdf}><span className="largo">Descargar </span>PDF</button>
               <a href={`/modulos/${cur.file}`} target="_blank" rel="noopener">Abrir en pestaña</a>
-              {cur.artifact && <a className="edit" href={cur.artifact} target="_blank" rel="noopener">Editar en Claude ↗</a>}
+              {cur.artifact && <a className="edit" href={cur.artifact} target="_blank" rel="noopener">Editar<span className="largo"> en Claude</span> ↗</a>}
             </div>
           )}
         </header>
 
         {cur ? (
-          <iframe key={cur.id} ref={frame} className="frame" src={`/modulos/${cur.file}`} title={cur.title} onLoad={() => applySearch(true)} />
+          <iframe key={cur.id} ref={frame} className="frame" src={`/modulos/${cur.file}`} title={cur.title} onLoad={onFrameLoad} />
         ) : (
           <section className="home">
             <p className="lead">Todas las herramientas comerciales en un solo lugar. Elige un módulo.</p>
@@ -125,6 +170,13 @@ export default function Portal() {
           </section>
         )}
       </main>
+
+      <nav className="tabs" aria-label="Módulos">
+        <button className={!cur ? "on" : ""} onClick={() => go("")}><Icon n="home" /><span>Inicio</span></button>
+        {ALL.map((m) => (
+          <button key={m.id} className={cur?.id === m.id ? "on" : ""} onClick={() => go(m.id)}><Icon n={m.icon} /><span>{m.short || m.title}</span></button>
+        ))}
+      </nav>
     </div>
   );
 }

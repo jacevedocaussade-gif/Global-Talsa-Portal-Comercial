@@ -9,7 +9,7 @@ export const metadata = {
   appleWebApp: { capable: true, title: "Talsa Comercial", statusBarStyle: "black-translucent" },
 };
 
-export const viewport = { themeColor: "#161213", width: "device-width", initialScale: 1 };
+export const viewport = { themeColor: "#161213", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }) {
   return (
