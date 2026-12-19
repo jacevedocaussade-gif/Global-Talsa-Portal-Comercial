@@ -16,7 +16,7 @@ const Icon = ({ n }) => (
 
 // Ajustes para teléfono dentro de cada módulo. Viven en el portal porque el sync diario
 // reemplaza los HTML de public/modulos/.
-const MOBILE_CSS = `@media (max-width:860px){
+const MOBILE_CSS = `@media screen and (max-width:860px){
   .brandbar .brand,.brandbar+.rule,#cbusca{display:none!important}
   .brandbar{padding-top:0!important;padding-bottom:0!important;min-height:0!important;border:0!important}
   .brandbar:not(:has(.ver)){display:none!important}
@@ -26,6 +26,27 @@ const MOBILE_CSS = `@media (max-width:860px){
   .cz-ctrl{width:100%}
   .tw,.cz-tw{-webkit-overflow-scrolling:touch}
   body{padding-bottom:16px}
+  .kpis:not(.panel){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1px!important;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  #kpis.kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #kpis.kpis .kpi:last-child:nth-child(3n+1){grid-column:span 3}
+  #kpis.kpis .kpi:last-child:nth-child(3n+2){grid-column:span 2}
+  .kpis:not(.panel) .kpi{padding:12px 12px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--surface)!important}
+  .kpis:not(.panel) .kpi .l{font-size:11px!important;letter-spacing:0!important;text-transform:none!important}
+  .kpis:not(.panel) .kpi .v{font-size:20px!important;white-space:nowrap}
+  .kpis:not(.panel) .kpi .s{font-size:11.5px!important}
+  .panel:not(.kpis){padding-left:10px!important;padding-right:10px!important}
+  .tw table{font-size:12px}
+  .tw td:first-child,.tw th:first-child{white-space:normal!important}
+  .tw th,.tw td{padding:7px 5px!important}
+  .tw th{font-size:9.5px!important;letter-spacing:.03em!important}
+}
+/* PDF: siempre horizontal, así el módulo se imprime con su vista de escritorio */
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;zoom:.78}
+  .tw,.cz-tw{overflow:visible!important}
+  .kpi,.panel,.cz-card,tr{break-inside:avoid}
+  h2,h3{break-after:avoid}
 }`;
 
 export default function Portal() {
